@@ -1,0 +1,1140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>CL&amp;PS</title>
+<meta name="claude:search" content="CL&amp;PS (Clients and Prospects) is a shared directory of business contacts in about 23 countries, grouped by country and trade: peptides, cleaning, clinics, beauty, restoration, weddings, bakeries and building. Each business has a logo, its WhatsApp number as a chat link, a pick tag that shows who claimed it, and customer reviews. Clean, light and dark themed contact board. Also a lead tracker, WhatsApp directory or CRM list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a dispatch board. Brand bar with name field, a one-line stat strip, a sticky filter rail, then contact cards grouped by country. */
+:root{
+  --bg:#F0F4FB; --surface:#FFFFFF; --surface-2:#E3EAF7; --ink:#0E1A36; --ink-2:#4F5F82; --line:#CFD9EE;
+  --accent:#1D4ED8; --accent-ink:#FFFFFF; --accent-soft:#DBE6FD;
+  --pick:#9B1229; --pick-bg:#FDE4E7; --pick-line:#F2A9B2;
+  --open:#1741B0; --open-bg:#DBE6FD;
+  --star:#B86E00; --danger:#B3261E;
+  --lbg:90%; --lfg:26%; --band:#0B1530; --band-line:#0B1530;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1020; --surface:#121A30; --surface-2:#1A2542; --ink:#E6ECFA; --ink-2:#9AA9CC; --line:#25325A;
+    --accent:#6FA0FF; --accent-ink:#06122E; --accent-soft:#15244A;
+    --pick:#FFB3BD; --pick-bg:#3A1018; --pick-line:#7A2431;
+    --open:#9DBEFF; --open-bg:#15244A;
+    --star:#F2B544; --danger:#FF8F86;
+    --lbg:24%; --lfg:80%; --band:#101D44; --band-line:#25325A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1020; --surface:#121A30; --surface-2:#1A2542; --ink:#E6ECFA; --ink-2:#9AA9CC; --line:#25325A;
+  --accent:#6FA0FF; --accent-ink:#06122E; --accent-soft:#15244A;
+  --pick:#FFB3BD; --pick-bg:#3A1018; --pick-line:#7A2431;
+  --open:#9DBEFF; --open-bg:#15244A;
+  --star:#F2B544; --danger:#FF8F86;
+  --lbg:24%; --lfg:80%; --band:#101D44; --band-line:#25325A;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 15px/1.45 var(--f-body);
+  padding-block:0 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body.lock{overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* brand bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;margin-top:16px;background:var(--band);border:1px solid var(--band-line);border-radius:14px}
+.brand{margin:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mark{font:800 34px/1 var(--f-display);letter-spacing:.02em;color:#FFFFFF}
+.mark i{font-style:normal;color:#FF5A6E}
+a.mark{text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{color:#C3D0F3;text-decoration:none;padding:8px 13px;border-radius:8px;font-weight:500;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav a.on{background:#2F5FE3;color:#FFFFFF}
+.vh{margin:26px 0 12px;font:800 24px var(--f-display)}
+.how{display:grid;gap:12px;max-width:640px;padding-left:22px;color:var(--ink-2)}
+.how strong{color:var(--ink)}
+.brand small{font:500 13px var(--f-body);color:#A9BAEA;letter-spacing:.08em;text-transform:uppercase}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.who label{font-size:13px;color:#C3D0F3;white-space:nowrap}
+.who input{width:min(220px,52vw);padding:9px 12px;border:1px solid #3A4E96;border-radius:8px;background:#0F1C42;color:#FFFFFF}
+.who input::placeholder{color:#8296D0}
+.who input.warn{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 25%,transparent)}
+
+/* intro */
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--ink-2);font-size:14px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:8px;align-items:center}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 12px var(--f-body)}
+.stats{margin:14px 0 0;font:500 13px var(--f-mono);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 18px}
+.stats b{color:var(--ink);font-weight:500}
+.note{margin:14px 0 0;padding:10px 14px;border:1px solid var(--pick-line);background:var(--pick-bg);color:var(--pick);border-radius:8px;font-size:14px}
+
+/* latest reviews */
+.latest{margin-top:22px}
+.latest h2,.grp h2{margin:0 0 10px;font:700 18px var(--f-display);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.latest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.rv-mini{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:grid;gap:4px;min-width:0}
+.rv-mini:hover{border-color:var(--accent)}
+.rv-mini strong{font-weight:700;overflow-wrap:anywhere}
+.rv-mini p{margin:0;color:var(--ink-2);font-size:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-mini .by{font-size:12.5px;color:var(--ink-2)}
+.empty-line{margin:0;color:var(--ink-2);font-size:14px}
+.stars{color:var(--star);letter-spacing:1px;font-size:14px}
+
+/* filter rail */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin-top:22px;padding-block:10px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.rail-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rail input[type=search],.rail select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0}
+.rail input[type=search]{flex:1 1 220px}
+.rail select{flex:0 1 220px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 12px;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.chip span{font-family:var(--f-mono);font-size:12px;margin-left:5px;opacity:.8}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* groups and cards */
+.grp{margin-top:28px}
+.grp h2 small{font:400 13px var(--f-mono);color:var(--ink-2)}
+.cc{font:700 12px var(--f-mono);background:var(--surface-2);border:1px solid var(--line);padding:3px 7px;border-radius:6px;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:11px;align-content:start;min-width:0;content-visibility:auto;contain-intrinsic-size:auto 200px}
+.card.picked{border-color:var(--pick-line)}
+.ch{display:flex;gap:12px;align-items:center;min-width:0}
+.cm{min-width:0}
+.cm h3{margin:0;font:700 16px/1.25 var(--f-display);overflow-wrap:anywhere}
+.sub{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.num{font:500 15px var(--f-mono);letter-spacing:.01em;overflow-wrap:anywhere}
+.num.big{font-size:20px}
+.logo{--h:200;width:48px;height:48px;flex:none;border-radius:10px;display:grid;place-items:center;overflow:hidden;font:800 16px var(--f-display);letter-spacing:.02em;background:hsl(var(--h) 42% var(--lbg));color:hsl(var(--h) 55% var(--lfg))}
+.logo.lg{width:60px;height:60px;font-size:20px;border-radius:12px}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.state{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-weight:700;font-size:12.5px;max-width:100%}
+.tag.open{background:var(--open-bg);color:var(--open)}
+.tag.picked{background:var(--pick-bg);color:var(--pick);border:1px solid var(--pick-line);overflow-wrap:anywhere}
+.when{color:var(--ink-2)}
+.rate{color:var(--ink-2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;font-weight:500;font-size:14px;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.soft{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn svg{flex:none}
+
+/* panel */
+.overlay{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;justify-content:center;align-items:flex-end;padding-top:env(safe-area-inset-top,0px)}
+.sheet{background:var(--bg);width:min(640px,100%);max-height:92%;overflow-y:auto;border:1px solid var(--line);border-radius:16px 16px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px;align-content:start}
+@media (min-width:700px){.overlay{align-items:center}.sheet{border-radius:16px;max-height:88%}}
+.ph{display:flex;gap:14px;align-items:center}
+.pt{min-width:0;flex:1}
+.pt h2{margin:0;font:800 22px/1.15 var(--f-display);overflow-wrap:anywhere}
+.x{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1}
+.mail{font:400 13px var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere;user-select:all}
+.sheet h3{margin:6px 0 0;font:700 16px var(--f-display)}
+.rvs{display:grid;gap:10px}
+.rv{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px}
+.rv p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.rv .by{font-size:13px;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rv .del{border:0;background:none;color:var(--danger);cursor:pointer;font-size:13px;padding:0}
+.form{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.form textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.pickstars{display:flex;gap:4px}
+.pickstars button{border:0;background:none;cursor:pointer;font-size:26px;line-height:1;color:var(--line);padding:2px}
+.pickstars button.on{color:var(--star)}
+.as{font-size:13px;color:var(--ink-2);margin:0}
+.nores{padding:28px 0;color:var(--ink-2);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;z-index:60;max-width:min(92vw,460px);text-align:center;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand"><a class="mark" href="#directory">CL<i>&amp;</i>PS</a><small>Clients and Prospects</small></h1>
+    <nav class="nav" id="nav" aria-label="Pages">
+      <a href="#directory" data-v="directory">Directory</a>
+      <a href="#reviews" data-v="reviews" id="nav-rev">Reviews</a>
+      <a href="#how" data-v="how">How it works</a>
+    </nav>
+    <div class="who">
+      <label for="who">Your name</label>
+      <input id="who" type="text" maxlength="40" autocomplete="name" placeholder="Type your name">
+    </div>
+  </header>
+  <p class="note" id="note" hidden></p>
+
+  <section class="view" id="v-directory">
+    <p class="stats" id="stats"></p>
+    <div class="rail" id="rail">
+    <div class="rail-row">
+      <input type="search" id="q" placeholder="Search name, number or country" aria-label="Search contacts">
+      <select id="country" aria-label="Country"></select>
+      <div class="seg" id="seg" role="group" aria-label="Status">
+        <button type="button" data-st="all" class="on">All</button>
+        <button type="button" data-st="open">Available</button>
+        <button type="button" data-st="picked">Picked</button>
+        <button type="button" data-st="mine">Mine</button>
+      </div>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Business type"></div>
+  </div>
+
+  <main id="list"></main>
+  </section>
+
+  <section class="view" id="v-reviews" hidden>
+    <h2 class="vh">Reviews</h2>
+    <div class="latest-grid" id="allrev"></div>
+  </section>
+
+  <section class="view" id="v-how" hidden>
+    <h2 class="vh">How it works</h2>
+    <ol class="how">
+      <li><strong>Add your name.</strong> Type it in the top bar. It shows on your picks and reviews.</li>
+      <li><strong>Pick a number.</strong> Open the Directory and tap Pick this number. The card then shows who picked it, so nobody else calls it.</li>
+      <li><strong>Chat on WhatsApp.</strong> Tap Chat on WhatsApp on any card to open the conversation with that business.</li>
+      <li><strong>Review it.</strong> Open Review on a card to rate the chat. You can come back and edit your review at any time, and the Picked tag stays.</li>
+    </ol>
+  </section>
+</div>
+
+<div class="overlay" id="ov" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ovt"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><div style="max-width:900px;margin:16px auto;padding:0 16px;font:15px/1.5 system-ui,sans-serif"><h2>CL&amp;PS contacts</h2><p>Turn on JavaScript or open this file in Chrome or Safari for picks, reviews and search. The chat links below work now.</p><h3>Dubai, UAE</h3><ul><li>Dubai Peptides, +971 55 286 4300, <a href="https://wa.me/971552864300">Chat on WhatsApp</a></li><li>ProPeptide, +971 50 179 3524, <a href="https://wa.me/971501793524">Chat on WhatsApp</a></li><li>UAEpurePEPTIDES, +971 50 599 4963, <a href="https://wa.me/971505994963">Chat on WhatsApp</a></li><li>German DentAllée Clinic, +971 50 180 1726, <a href="https://wa.me/971501801726">Chat on WhatsApp</a></li><li>MID Dental Clinic, +971 54 211 9996, <a href="https://wa.me/971542119996">Chat on WhatsApp</a></li><li>Hey Dental, +971 50 288 2569, <a href="https://wa.me/971502882569">Chat on WhatsApp</a></li><li>B2B Clean Space, +971 52 202 4597, <a href="https://wa.me/971522024597">Chat on WhatsApp</a></li><li>Dotless Cleaning Services, +971 58 515 7800, <a href="https://wa.me/971585157800">Chat on WhatsApp</a></li><li>DCS Cleaning Services, +971 50 706 1849, <a href="https://wa.me/971507061849">Chat on WhatsApp</a></li><li>Sparkling Windows, +971 58 817 7344, <a href="https://wa.me/971588177344">Chat on WhatsApp</a></li><li>Envirox Technical Services, +971 55 166 8443, <a href="https://wa.me/971551668443">Chat on WhatsApp</a></li><li>Downtown Technical Services, +971 50 705 3034, <a href="https://wa.me/971507053034">Chat on WhatsApp</a></li><li>IIM Technical Services, +971 50 962 6446, <a href="https://wa.me/971509626446">Chat on WhatsApp</a></li><li>UAE Pest Control, +971 56 369 0115, <a href="https://wa.me/971563690115">Chat on WhatsApp</a></li><li>Star Al Madina Pest Control, +971 55 293 1860, <a href="https://wa.me/971552931860">Chat on WhatsApp</a></li><li>JOYAL Pest Control, +971 56 235 9427, <a href="https://wa.me/971562359427">Chat on WhatsApp</a></li></ul><h3>United Kingdom</h3><ul><li>PeptideSupplyUK, +44 7344 084954, <a href="https://wa.me/447344084954">Chat on WhatsApp</a></li><li>PeptidePharmacies, +44 7404 817326, <a href="https://wa.me/447404817326">Chat on WhatsApp</a></li><li>iGet Peptides, +44 7536 631278, <a href="https://wa.me/447536631278">Chat on WhatsApp</a></li><li>Peptides Distro, +44 7757 160702, <a href="https://wa.me/447757160702">Chat on WhatsApp</a></li><li>Crown Peptides, +44 7301 802654, <a href="https://wa.me/447301802654">Chat on WhatsApp</a></li><li>PEP-WORLD, +44 7868 195331, <a href="https://wa.me/447868195331">Chat on WhatsApp</a></li><li>Matrix Health UK, +44 7347 653219, <a href="https://wa.me/447347653219">Chat on WhatsApp</a></li><li>Peptide Direct, +44 7880 485232, <a href="https://wa.me/447880485232">Chat on WhatsApp</a></li><li>Corex Vitality, +44 7520 671660, <a href="https://wa.me/447520671660">Chat on WhatsApp</a></li><li>Royal Peptides UK, +44 7449 201766, <a href="https://wa.me/447449201766">Chat on WhatsApp</a></li><li>RapidDry Restoration, +44 7814 508352, <a href="https://wa.me/447814508352">Chat on WhatsApp</a></li><li>MoistureFix, +44 7368 932660, <a href="https://wa.me/447368932660">Chat on WhatsApp</a></li><li>Clean Blue Water, +44 7367 456971, <a href="https://wa.me/447367456971">Chat on WhatsApp</a></li><li>CMH Cleaning, +44 7523 747363, <a href="https://wa.me/447523747363">Chat on WhatsApp</a></li><li>Modera Cleaning, +44 7378 682745, <a href="https://wa.me/447378682745">Chat on WhatsApp</a></li><li>Cliffy Cox Cleaning, +44 7506 709450, <a href="https://wa.me/447506709450">Chat on WhatsApp</a></li><li>Pacesetter Cleaning, +44 7894 239785, <a href="https://wa.me/447894239785">Chat on WhatsApp</a></li><li>MyT Clean, +44 7903 235692, <a href="https://wa.me/447903235692">Chat on WhatsApp</a></li><li>SW Clean London, +44 7472 843846, <a href="https://wa.me/447472843846">Chat on WhatsApp</a></li><li>GW Commercial Cleaning, +44 20 3951 2410, <a href="https://wa.me/442039512410">Chat on WhatsApp</a></li><li>WAM Electrical &amp; Building Services, +44 7752 475442, <a href="https://wa.me/447752475442">Chat on WhatsApp</a></li><li>Prime Fix 24/7, +44 7893 933403, <a href="https://wa.me/447893933403">Chat on WhatsApp</a></li><li>UK Gas Plumbers, +44 208 935 5572, <a href="https://wa.me/442089355572">Chat on WhatsApp</a></li><li>Select a Trade, +44 7928 822299, <a href="https://wa.me/447928822299">Chat on WhatsApp</a></li><li>BE Dental Clinic, +44 20 7175 5104, <a href="https://wa.me/442071755104">Chat on WhatsApp</a></li><li>Oracare Dental, +44 7810 793841, <a href="https://wa.me/447810793841">Chat on WhatsApp</a></li><li>DK Dental Clinic, +44 7926 046594, <a href="https://wa.me/447926046594">Chat on WhatsApp</a></li><li>em dental, +44 7383 338172, <a href="https://wa.me/447383338172">Chat on WhatsApp</a></li><li>Notting Hill Dental Clinic, +44 7531 286030, <a href="https://wa.me/447531286030">Chat on WhatsApp</a></li><li>Dental Care Centre, +44 7724 703843, <a href="https://wa.me/447724703843">Chat on WhatsApp</a></li><li>Clinique Alpa, +44 7742 163551, <a href="https://wa.me/447742163551">Chat on WhatsApp</a></li><li>Clinique Alpa, +44 7777 594448, <a href="https://wa.me/447777594448">Chat on WhatsApp</a></li><li>Healing Qi Clinic, +44 7481 311022, <a href="https://wa.me/447481311022">Chat on WhatsApp</a></li><li>ZARA Aesthetic Clinic, +44 7479 973309, <a href="https://wa.me/447479973309">Chat on WhatsApp</a></li><li>SABA Health Clinic, +44 7703 980989, <a href="https://wa.me/447703980989">Chat on WhatsApp</a></li><li>Kersley Eye Clinic, +44 7832 339332, <a href="https://wa.me/447832339332">Chat on WhatsApp</a></li><li>Medstar Clinic, +44 7884 511903, <a href="https://wa.me/447884511903">Chat on WhatsApp</a></li><li>Condor Dental Clinic, +44 7445 408884, <a href="https://wa.me/447445408884">Chat on WhatsApp</a></li><li>Dental Retreat, +44 7700 167001, <a href="https://wa.me/447700167001">Chat on WhatsApp</a></li><li>Perry Vale Dental Practice, +44 7459 807858, <a href="https://wa.me/447459807858">Chat on WhatsApp</a></li><li>Hermes London Dental Clinic, +44 7711 200694, <a href="https://wa.me/447711200694">Chat on WhatsApp</a></li><li>Dr Eugenia Bonelli, +44 7921 064350, <a href="https://wa.me/447921064350">Chat on WhatsApp</a></li><li>D.S Hair &amp; Beauty, +86 135 1694 6001, <a href="https://wa.me/8613516946001">Chat on WhatsApp</a></li><li>Sara Pure Beauty, +44 7512 612366, <a href="https://wa.me/447512612366">Chat on WhatsApp</a></li><li>Skin Be You, +44 7444 415802, <a href="https://wa.me/447444415802">Chat on WhatsApp</a></li><li>KOEC Beauty, +44 7716 148942, <a href="https://wa.me/447716148942">Chat on WhatsApp</a></li><li>Lozoma, +44 7312 126107, <a href="https://wa.me/447312126107">Chat on WhatsApp</a></li><li>Bellucci Aesthetics, +44 7958 634808, <a href="https://wa.me/447958634808">Chat on WhatsApp</a></li><li>IGI Accounting, +44 7775 554848, <a href="https://wa.me/447775554848">Chat on WhatsApp</a></li><li>UK Business Experts, +44 7883 307447, <a href="https://wa.me/447883307447">Chat on WhatsApp</a></li><li>PayNinja, +44 7884 145104, <a href="https://wa.me/447884145104">Chat on WhatsApp</a></li></ul><h3>United States</h3><ul><li>The CleanUP Guys, +1 773 885 8528, <a href="https://wa.me/17738858528">Chat on WhatsApp</a></li><li>Jaymak Enterprise LLC, +1 904 755 0430, <a href="https://wa.me/19047550430">Chat on WhatsApp</a></li><li>Right Hand Cleaning Services, +1 404 824 3899, <a href="https://wa.me/14048243899">Chat on WhatsApp</a></li><li>LM Cleaning Plus Services, +1 503 660 6457, <a href="https://wa.me/15036606457">Chat on WhatsApp</a></li><li>DryProTek, +1 407 564 3673, <a href="https://wa.me/14075643673">Chat on WhatsApp</a></li><li>Humble Water Damage Restoration, +1 832 520 2667, <a href="https://wa.me/18325202667">Chat on WhatsApp</a></li><li>Peptide Partners, +1 270 244 0048, <a href="https://wa.me/12702440048">Chat on WhatsApp</a></li><li>Noventra Peptide, +1 513 302 7011, <a href="https://wa.me/15133027011">Chat on WhatsApp</a></li><li>Noventra Peptide, +1 513 289 7306, <a href="https://wa.me/15132897306">Chat on WhatsApp</a></li><li>Noventra Peptide, +1 217 280 2268, <a href="https://wa.me/12172802268">Chat on WhatsApp</a></li><li>Peptide Science, +1 626 514 7408, <a href="https://wa.me/16265147408">Chat on WhatsApp</a></li><li>Biolife Peptide, +1 206 581 3350, <a href="https://wa.me/12065813350">Chat on WhatsApp</a></li></ul><h3>Canada</h3><ul><li>iServeCanada, +1 825 583 2220, <a href="https://wa.me/18255832220">Chat on WhatsApp</a></li><li>Jamal Cleaning Services, +1 236 331 7323, <a href="https://wa.me/12363317323">Chat on WhatsApp</a></li><li>Ecosanicare, +1 416 709 7541, <a href="https://wa.me/14167097541">Chat on WhatsApp</a></li><li>Menager Cleaning, +1 438 348 1133, <a href="https://wa.me/14383481133">Chat on WhatsApp</a></li><li>Nasa Cleaning, +1 613 606 9051, <a href="https://wa.me/16136069051">Chat on WhatsApp</a></li><li>Cleanless Canada, +1 519 817 6993, <a href="https://wa.me/15198176993">Chat on WhatsApp</a></li><li>Six Stars Cleanness, +1 647 547 6427, <a href="https://wa.me/16475476427">Chat on WhatsApp</a></li><li>Mathi Cleaning Services, +1 437 525 0970, <a href="https://wa.me/14375250970">Chat on WhatsApp</a></li><li>BlueGuard Home Cleaning, +1 844 498 8364, <a href="https://wa.me/18444988364">Chat on WhatsApp</a></li><li>Cleenzy Toronto, +1 647 929 9232, <a href="https://wa.me/16479299232">Chat on WhatsApp</a></li><li>ENV Cleaning Solutions, +1 416 878 2793, <a href="https://wa.me/14168782793">Chat on WhatsApp</a></li><li>Emergency Restoration 911, +1 647 704 0801, <a href="https://wa.me/16477040801">Chat on WhatsApp</a></li><li>Aegis Clinical, +1 437 848 0310, <a href="https://wa.me/14378480310">Chat on WhatsApp</a></li></ul><h3>Germany</h3><ul><li>Jola&#x27;s Cleaning Service, +49 155 66359474, <a href="https://wa.me/4915566359474">Chat on WhatsApp</a></li><li>Merja Cleaning, +49 159 04867953, <a href="https://wa.me/4915904867953">Chat on WhatsApp</a></li><li>Sari Reinigungsservice, +49 1577 8069200, <a href="https://wa.me/4915778069200">Chat on WhatsApp</a></li><li>Barbat Clean GmbH, +49 176 82338791, <a href="https://wa.me/4917682338791">Chat on WhatsApp</a></li><li>Sauber Königin, +49 15511 334679, <a href="https://wa.me/4915511334679">Chat on WhatsApp</a></li><li>Magic Clean Reinigungsservice, +49 1577 4083962, <a href="https://wa.me/4915774083962">Chat on WhatsApp</a></li><li>ProCleaning24, +49 176 57722417, <a href="https://wa.me/4917657722417">Chat on WhatsApp</a></li><li>AS Glas- und Gebäudereinigung, +49 176 60180609, <a href="https://wa.me/4917660180609">Chat on WhatsApp</a></li><li>CleanGruen Gebäudereinigung, +49 170 8004252, <a href="https://wa.me/491708004252">Chat on WhatsApp</a></li><li>staublos Gebäudereinigung, +49 89 89649019, <a href="https://wa.me/498989649019">Chat on WhatsApp</a></li><li>Nautilus Facility Cleaning, +49 176 22844636, <a href="https://wa.me/4917622844636">Chat on WhatsApp</a></li><li>DEKA Gebäudereinigung, +49 179 1111023, <a href="https://wa.me/491791111023">Chat on WhatsApp</a></li><li>Monsa Gebäudereinigung, +49 163 2068673, <a href="https://wa.me/491632068673">Chat on WhatsApp</a></li><li>Reina Gebäudereinigung, +49 179 7213566, <a href="https://wa.me/491797213566">Chat on WhatsApp</a></li><li>Blitzblank Gebäudereinigung, +49 157 33734177, <a href="https://wa.me/4915733734177">Chat on WhatsApp</a></li><li>Profireinigung Berlin, +49 160 5706746, <a href="https://wa.me/491605706746">Chat on WhatsApp</a></li><li>OMDA Gebäude- &amp; Objektservice, +49 1520 6256772, <a href="https://wa.me/4915206256772">Chat on WhatsApp</a></li><li>PeptideHaus, +49 163 349 2633, <a href="https://wa.me/491633492633">Chat on WhatsApp</a></li><li>MK Beauty Life, +49 163 4513335, <a href="https://wa.me/491634513335">Chat on WhatsApp</a></li><li>WOC Beauty Lounge Cologne, +49 174 2071979, <a href="https://wa.me/491742071979">Chat on WhatsApp</a></li><li>WOC Beauty Waves Bensberg, +49 176 70713758, <a href="https://wa.me/4917670713758">Chat on WhatsApp</a></li><li>Irina Beauty Studio, +49 151 72670820, <a href="https://wa.me/4915172670820">Chat on WhatsApp</a></li><li>Sunset Beauty, +49 157 37231723, <a href="https://wa.me/4915737231723">Chat on WhatsApp</a></li><li>Beauty Deluxe Altenburg, +49 157 87730474, <a href="https://wa.me/4915787730474">Chat on WhatsApp</a></li><li>Nagel-design Sonja Fingerhut, +49 171 1264667, <a href="https://wa.me/491711264667">Chat on WhatsApp</a></li><li>Ungeschminkt Bad Doberan, +49 172 5317286, <a href="https://wa.me/491725317286">Chat on WhatsApp</a></li><li>Zeitlos schön Kosmetik, +49 152 23482234, <a href="https://wa.me/4915223482234">Chat on WhatsApp</a></li><li>A BEAUTY Kosmetikpraxis, +49 163 9774494, <a href="https://wa.me/491639774494">Chat on WhatsApp</a></li><li>MC Aesthetics, +49 163 5153129, <a href="https://wa.me/491635153129">Chat on WhatsApp</a></li><li>Aesthetify, +49 1573 9383184, <a href="https://wa.me/4915739383184">Chat on WhatsApp</a></li><li>D DERMA Aesthetics, +49 1520 3490543, <a href="https://wa.me/4915203490543">Chat on WhatsApp</a></li><li>Kalia Lab, +49 1573 5998959, <a href="https://wa.me/4915735998959">Chat on WhatsApp</a></li><li>AS Skin &amp; Medical Aesthetics, +49 1575 0675738, <a href="https://wa.me/4915750675738">Chat on WhatsApp</a></li><li>TERRA·NADA, +49 162 1045262, <a href="https://wa.me/491621045262">Chat on WhatsApp</a></li><li>B(e) Beauty Kosmetikstudio, +49 175 1578014, <a href="https://wa.me/491751578014">Chat on WhatsApp</a></li><li>Gesund &amp; Schön – Medical Beauty, +49 1515 1191710, <a href="https://wa.me/4915151191710">Chat on WhatsApp</a></li><li>Dr. Stein &amp; Kollegen, +49 172 8938036, <a href="https://wa.me/491728938036">Chat on WhatsApp</a></li><li>WunderLife, +49 6101 8073226, <a href="https://wa.me/4961018073226">Chat on WhatsApp</a></li><li>Invenio Clinic, +49 160 3397471, <a href="https://wa.me/491603397471">Chat on WhatsApp</a></li></ul><h3>Australia</h3><ul><li>Water Mould Damage Experts Sydney, +61 434 817 355, <a href="https://wa.me/61434817355">Chat on WhatsApp</a></li><li>Flood Water Mould Restoration, +61 411 752 235, <a href="https://wa.me/61411752235">Chat on WhatsApp</a></li><li>DrPeps, +61 415 209 338, <a href="https://wa.me/61415209338">Chat on WhatsApp</a></li><li>UNIFY Cleaning Services, +61 488 227 362, <a href="https://wa.me/61488227362">Chat on WhatsApp</a></li><li>Quick Shine Cleaning, +61 478 663 196, <a href="https://wa.me/61478663196">Chat on WhatsApp</a></li><li>AU Cleaning Service, +61 468 490 764, <a href="https://wa.me/61468490764">Chat on WhatsApp</a></li><li>Eben Cleaning, +61 403 648 753, <a href="https://wa.me/61403648753">Chat on WhatsApp</a></li></ul><h3>France</h3><ul><li>OptimusClean, +33 7 67 10 26 81, <a href="https://wa.me/33767102681">Chat on WhatsApp</a></li><li>KIN CLEAN, +33 7 43 50 10 24, <a href="https://wa.me/33743501024">Chat on WhatsApp</a></li><li>BigClean, +33 7 71 54 01 46, <a href="https://wa.me/33771540146">Chat on WhatsApp</a></li><li>Paris Éclat, +33 6 09 63 59 53, <a href="https://wa.me/33609635953">Chat on WhatsApp</a></li><li>Octopus Clean 13, +33 6 51 25 40 92, <a href="https://wa.me/33651254092">Chat on WhatsApp</a></li><li>CLEANZ, +33 6 81 23 94 43, <a href="https://wa.me/33681239443">Chat on WhatsApp</a></li><li>Gemar Services Nettoyage, +33 7 58 01 44 90, <a href="https://wa.me/33758014490">Chat on WhatsApp</a></li><li>AzurSofaClean, +33 7 44 87 83 90, <a href="https://wa.me/33744878390">Chat on WhatsApp</a></li><li>RD NET&amp;PROPRE, +33 7 58 08 61 89, <a href="https://wa.me/33758086189">Chat on WhatsApp</a></li><li>N10 Nettoyage, +33 6 85 72 98 82, <a href="https://wa.me/33685729882">Chat on WhatsApp</a></li><li>Scarl&#x27;s Peptides, +33 6 64 69 48 30, <a href="https://wa.me/33664694830">Chat on WhatsApp</a></li><li>Frost Research, +33 6 52 67 14 29, <a href="https://wa.me/33652671429">Chat on WhatsApp</a></li><li>Peptides-FR, +33 6 51 35 19 53, <a href="https://wa.me/33651351953">Chat on WhatsApp</a></li><li>BIP Horizon, +33 7 56 84 68 11, <a href="https://wa.me/33756846811">Chat on WhatsApp</a></li><li>Corpo Bueno, +33 6 85 24 63 14, <a href="https://wa.me/33685246314">Chat on WhatsApp</a></li><li>Nielia, +33 7 83 00 25 70, <a href="https://wa.me/33783002570">Chat on WhatsApp</a></li><li>Beauty Project, +33 7 82 38 37 95, <a href="https://wa.me/33782383795">Chat on WhatsApp</a></li><li>You Rêve Paris, +33 6 28 97 33 37, <a href="https://wa.me/33628973337">Chat on WhatsApp</a></li><li>F-Beauty Connect, +33 7 60 22 89 79, <a href="https://wa.me/33760228979">Chat on WhatsApp</a></li><li>Fanny&#x27;s Beauty, +33 6 51 51 70 82, <a href="https://wa.me/33651517082">Chat on WhatsApp</a></li><li>Gleam For You, +33 7 58 82 49 88, <a href="https://wa.me/33758824988">Chat on WhatsApp</a></li><li>FM Hairstyle, +33 7 69 26 96 39, <a href="https://wa.me/33769269639">Chat on WhatsApp</a></li><li>Grace Beauté Plus, +33 7 68 22 67 11, <a href="https://wa.me/33768226711">Chat on WhatsApp</a></li><li>Naturals Esthétique, +33 6 65 95 24 33, <a href="https://wa.me/33665952433">Chat on WhatsApp</a></li><li>FLEANUP, +33 1 89 72 01 82, <a href="https://wa.me/33189720182">Chat on WhatsApp</a></li><li>Pharmalert, +33 6 48 22 51 70, <a href="https://wa.me/33648225170">Chat on WhatsApp</a></li></ul><h3>Italy</h3><ul><li>MiraClean, +39 345 534 1937, <a href="https://wa.me/393455341937">Chat on WhatsApp</a></li><li>Spotless Italia, +39 350 060 2222, <a href="https://wa.me/393500602222">Chat on WhatsApp</a></li><li>SmartCleaning &amp; Services, +39 348 163 0631, <a href="https://wa.me/393481630631">Chat on WhatsApp</a></li><li>House Cleaning Business Rome, +39 327 173 9244, <a href="https://wa.me/393271739244">Chat on WhatsApp</a></li><li>Rêve Clinic, +39 353 469 5239, <a href="https://wa.me/393534695239">Chat on WhatsApp</a></li><li>Medident Clinic, +39 328 702 4249, <a href="https://wa.me/393287024249">Chat on WhatsApp</a></li><li>Centro Smile Dental, +39 334 222 4185, <a href="https://wa.me/393342224185">Chat on WhatsApp</a></li><li>Smart Dental Clinic, +39 366 779 2005, <a href="https://wa.me/393667792005">Chat on WhatsApp</a></li><li>Beauty &amp; Wellness, +39 328 303 3333, <a href="https://wa.me/393283033333">Chat on WhatsApp</a></li><li>Beautytips, +39 366 874 1897, <a href="https://wa.me/393668741897">Chat on WhatsApp</a></li><li>Flex Group S.r.l., +39 327 414 0412, <a href="https://wa.me/393274140412">Chat on WhatsApp</a></li><li>Dentitalia, +39 329 688 8339, <a href="https://wa.me/393296888339">Chat on WhatsApp</a></li></ul><h3>Spain</h3><ul><li>TCS NEXUS S.L., +34 672 929 362, <a href="https://wa.me/34672929362">Chat on WhatsApp</a></li><li>Andrea Arrate, +34 625 196 731, <a href="https://wa.me/34625196731">Chat on WhatsApp</a></li><li>Wedding Bodas, +34 633 198 099, <a href="https://wa.me/34633198099">Chat on WhatsApp</a></li><li>White and Gold, +34 637 893 507, <a href="https://wa.me/34637893507">Chat on WhatsApp</a></li><li>Agape Weddings, +34 615 266 033, <a href="https://wa.me/34615266033">Chat on WhatsApp</a></li><li>TrueLove Weddings, +34 686 661 675, <a href="https://wa.me/34686661675">Chat on WhatsApp</a></li><li>Delit Bakery, +34 672 090 417, <a href="https://wa.me/34672090417">Chat on WhatsApp</a></li><li>La Grata Bakery, +34 692 653 648, <a href="https://wa.me/34692653648">Chat on WhatsApp</a></li><li>Panambí Dulce, +34 623 057 063, <a href="https://wa.me/34623057063">Chat on WhatsApp</a></li><li>La Jugosita, +34 640 927 957, <a href="https://wa.me/34640927957">Chat on WhatsApp</a></li><li>Le Canele, +34 678 374 938, <a href="https://wa.me/34678374938">Chat on WhatsApp</a></li><li>Clínica Dental Casero Díaz, +34 650 141 879, <a href="https://wa.me/34650141879">Chat on WhatsApp</a></li><li>Clínica Dental Jorge del Corral, +34 640 747 412, <a href="https://wa.me/34640747412">Chat on WhatsApp</a></li><li>Clinac Dental Parla, +34 660 162 544, <a href="https://wa.me/34660162544">Chat on WhatsApp</a></li><li>Clínica Dental Chamartín, +34 628 011 222, <a href="https://wa.me/34628011222">Chat on WhatsApp</a></li><li>Clínica Dental AD/AD, +34 606 391 142, <a href="https://wa.me/34606391142">Chat on WhatsApp</a></li><li>Iberia Vitae, +34 616 999 249, <a href="https://wa.me/34616999249">Chat on WhatsApp</a></li><li>Limpiezas PRO, +34 672 900 753, <a href="https://wa.me/34672900753">Chat on WhatsApp</a></li><li>Reformus, +34 661 676 288, <a href="https://wa.me/34661676288">Chat on WhatsApp</a></li><li>Reformalia, +34 615 647 992, <a href="https://wa.me/34615647992">Chat on WhatsApp</a></li></ul><h3>Netherlands</h3><ul><li>Peptide Nederland, +31 6 85789230, <a href="https://wa.me/31685789230">Chat on WhatsApp</a></li><li>TMS Peptides, +31 6 48729711, <a href="https://wa.me/31648729711">Chat on WhatsApp</a></li><li>LeanPeptides, +31 6 57834039, <a href="https://wa.me/31657834039">Chat on WhatsApp</a></li><li>HEALTHYPEPTIDES, +31 6 16593976, <a href="https://wa.me/31616593976">Chat on WhatsApp</a></li><li>Peptide Europe, +31 6 84742514, <a href="https://wa.me/31684742514">Chat on WhatsApp</a></li><li>PEPTID8, +31 6 85161353, <a href="https://wa.me/31685161353">Chat on WhatsApp</a></li><li>Europeptide, +31 6 16591679, <a href="https://wa.me/31616591679">Chat on WhatsApp</a></li><li>Anervo Wedding, +31 6 14176553, <a href="https://wa.me/31614176553">Chat on WhatsApp</a></li><li>Oh My Wedding, +31 6 48810145, <a href="https://wa.me/31648810145">Chat on WhatsApp</a></li><li>My Forever Weddings, +31 6 24707730, <a href="https://wa.me/31624707730">Chat on WhatsApp</a></li><li>Nari Bakkerij, +31 6 49998255, <a href="https://wa.me/31649998255">Chat on WhatsApp</a></li><li>Taydi&#x27;s Bakkerij, +31 6 87365398, <a href="https://wa.me/31687365398">Chat on WhatsApp</a></li><li>Sayyah Bakkerij, +31 6 17167389, <a href="https://wa.me/31617167389">Chat on WhatsApp</a></li><li>Bakkerij van der Westen, +31 6 43476475, <a href="https://wa.me/31643476475">Chat on WhatsApp</a></li><li>Skoonz, +31 6 17731111, <a href="https://wa.me/31617731111">Chat on WhatsApp</a></li><li>Mischcleaning, +31 6 40202497, <a href="https://wa.me/31640202497">Chat on WhatsApp</a></li><li>M.S Bouw &amp; Schoonmaak, +31 6 21342434, <a href="https://wa.me/31621342434">Chat on WhatsApp</a></li><li>CleaningDutch, +31 6 48232581, <a href="https://wa.me/31648232581">Chat on WhatsApp</a></li><li>JvW Glazenwasserij &amp; Schoonmaakbedrijf, +31 6 51253917, <a href="https://wa.me/31651253917">Chat on WhatsApp</a></li><li>Fizzee Groep / Waterschades.nl, +31 85 3697682, <a href="https://wa.me/31853697682">Chat on WhatsApp</a></li></ul><h3>Belgium</h3><ul><li>Vezel Care, +32 492 51 33 60, <a href="https://wa.me/32492513360">Chat on WhatsApp</a></li><li>Xvocht, +32 3 666 53 33, <a href="https://wa.me/3236665333">Chat on WhatsApp</a></li><li>PM Cleaning, +32 493 63 61 53, <a href="https://wa.me/32493636153">Chat on WhatsApp</a></li><li>2Clean Solutions, +32 492 70 84 33, <a href="https://wa.me/32492708433">Chat on WhatsApp</a></li><li>ProperPloeg Schoonmaak, +32 487 84 09 02, <a href="https://wa.me/32487840902">Chat on WhatsApp</a></li><li>MVN Schoonmaak, +32 468 06 35 55, <a href="https://wa.me/32468063555">Chat on WhatsApp</a></li><li>IGCS, +32 470 64 41 65, <a href="https://wa.me/32470644165">Chat on WhatsApp</a></li><li>Cleaning Star L.A.C, +32 488 05 31 06, <a href="https://wa.me/32488053106">Chat on WhatsApp</a></li><li>AVQ Exterior Cleaning, +32 470 80 21 72, <a href="https://wa.me/32470802172">Chat on WhatsApp</a></li><li>CleaningPro, +32 496 71 52 54, <a href="https://wa.me/32496715254">Chat on WhatsApp</a></li><li>Dias Cleaning, +32 486 33 55 37, <a href="https://wa.me/32486335537">Chat on WhatsApp</a></li><li>Huwelijkssuite, +32 497 25 58 91, <a href="https://wa.me/32497255891">Chat on WhatsApp</a></li><li>Signature Weddings by Stessens, +32 492 93 14 08, <a href="https://wa.me/32492931408">Chat on WhatsApp</a></li><li>My Wedding Plan, +32 470 06 76 36, <a href="https://wa.me/32470067636">Chat on WhatsApp</a></li><li>SD Event, +32 485 13 72 31, <a href="https://wa.me/32485137231">Chat on WhatsApp</a></li><li>Equilibrium Flower Studio, +32 489 51 14 93, <a href="https://wa.me/32489511493">Chat on WhatsApp</a></li><li>Nesata Wedding, +32 485 71 62 29, <a href="https://wa.me/32485716229">Chat on WhatsApp</a></li><li>The Honeymoon Planner, +32 11 91 61 09, <a href="https://wa.me/3211916109">Chat on WhatsApp</a></li><li>Le Delizie Senza Glutine, +32 470 674 618, <a href="https://wa.me/32470674618">Chat on WhatsApp</a></li><li>Kristelicious Cakes, +32 496 034 497, <a href="https://wa.me/32496034497">Chat on WhatsApp</a></li><li>Bisayà by Debbie, +32 489 15 02 75, <a href="https://wa.me/32489150275">Chat on WhatsApp</a></li><li>Smak. Girlpower Bakery, +32 476 91 10 13, <a href="https://wa.me/32476911013">Chat on WhatsApp</a></li><li>Boulangerie-Pâtisserie Delvaux, +32 483 00 32 45, <a href="https://wa.me/32483003245">Chat on WhatsApp</a></li><li>Froo Icecream, +32 498 30 72 91, <a href="https://wa.me/32498307291">Chat on WhatsApp</a></li><li>fa.rine, +32 81 51 12 18, <a href="https://wa.me/3281511218">Chat on WhatsApp</a></li></ul><h3>Switzerland</h3><ul><li>AlpClair Sàrl, +41 78 240 97 37, <a href="https://wa.me/41782409737">Chat on WhatsApp</a></li><li>Sonrisa Social Business GmbH, +41 52 730 90 00, <a href="https://wa.me/41527309000">Chat on WhatsApp</a></li><li>Loco Labs, +41 79 380 86 52, <a href="https://wa.me/41793808652">Chat on WhatsApp</a></li><li>JMAXX Pro Services, +41 77 906 51 63, <a href="https://wa.me/41779065163">Chat on WhatsApp</a></li><li>SaniTrock Sagl, +41 79 660 53 61, <a href="https://wa.me/41796605361">Chat on WhatsApp</a></li><li>Gemmet Handels AG, +41 79 658 43 05, <a href="https://wa.me/41796584305">Chat on WhatsApp</a></li><li>Restclean AG, +41 79 969 78 78, <a href="https://wa.me/41799697878">Chat on WhatsApp</a></li></ul><h3>Austria</h3><ul><li>CITY BEE OG, +43 681 84864487, <a href="https://wa.me/4368184864487">Chat on WhatsApp</a></li><li>BeClean Reinigungs GmbH, +43 660 423 1931, <a href="https://wa.me/436604231931">Chat on WhatsApp</a></li><li>SSD Service KG, +43 664 93040587, <a href="https://wa.me/4366493040587">Chat on WhatsApp</a></li><li>SauberTeam, +43 677 62093328, <a href="https://wa.me/4367762093328">Chat on WhatsApp</a></li><li>Shine Guards, +43 1 442 10 36, <a href="https://wa.me/4314421036">Chat on WhatsApp</a></li><li>Premium Cleaning Service Wien, +43 667 8863143, <a href="https://wa.me/436678863143">Chat on WhatsApp</a></li><li>Vachutta GmbH, +43 650 862 7116, <a href="https://wa.me/436508627116">Chat on WhatsApp</a></li></ul><h3>Sweden</h3><ul><li>Handy Heroes AB, +46 736 77 55 34, <a href="https://wa.me/46736775534">Chat on WhatsApp</a></li><li>LOVELU Weddings, +46 72 031 60 39, <a href="https://wa.me/46720316039">Chat on WhatsApp</a></li><li>Lisa Björk Wedding Photography, +46 70 549 3075, <a href="https://wa.me/46705493075">Chat on WhatsApp</a></li><li>The Weddingmakers, +46 735 341 617, <a href="https://wa.me/46735341617">Chat on WhatsApp</a></li><li>Evenses Sweden, +46 769 766 330, <a href="https://wa.me/46769766330">Chat on WhatsApp</a></li><li>Caviar &amp; Catering by Nº 42, +46 706 163 019, <a href="https://wa.me/46706163019">Chat on WhatsApp</a></li><li>Eleganza Konditori &amp; Pâtisserie, +46 76 265 86 79, <a href="https://wa.me/46762658679">Chat on WhatsApp</a></li><li>Verda Studio, +46 76 065 80 76, <a href="https://wa.me/46760658076">Chat on WhatsApp</a></li><li>VIP Sweden, +46 70 446 30 91, <a href="https://wa.me/46704463091">Chat on WhatsApp</a></li></ul><h3>Norway</h3><ul><li>IDP - Innkjøp &amp; Driftspartner AS, +47 400 07 500, <a href="https://wa.me/4740007500">Chat on WhatsApp</a></li><li>Sky Facility, +47 955 55 494, <a href="https://wa.me/4795555494">Chat on WhatsApp</a></li><li>Fjord Weddings &amp; Elopements, +47 46 26 67 61, <a href="https://wa.me/4746266761">Chat on WhatsApp</a></li></ul><h3>Denmark</h3><ul><li>Dansk Nemt Service, +45 42 17 74 65, <a href="https://wa.me/4542177465">Chat on WhatsApp</a></li><li>Home Clean Service ApS, +45 91 62 83 99, <a href="https://wa.me/4591628399">Chat on WhatsApp</a></li><li>Komara Øko Rengøring, +45 50 65 73 41, <a href="https://wa.me/4550657341">Chat on WhatsApp</a></li><li>Secu Rengøringsservice, +45 91 85 40 03, <a href="https://wa.me/4591854003">Chat on WhatsApp</a></li><li>Sandvoss, +45 71 58 67 23, <a href="https://wa.me/4571586723">Chat on WhatsApp</a></li><li>MDP Rengøring ApS, +45 50 17 14 12, <a href="https://wa.me/4550171412">Chat on WhatsApp</a></li><li>RompLab, +45 99 31 47 22, <a href="https://wa.me/4599314722">Chat on WhatsApp</a></li><li>Wedding Planner Denmark, +45 52 72 38 96, <a href="https://wa.me/4552723896">Chat on WhatsApp</a></li><li>Just Married in Denmark, +45 41 81 41 43, <a href="https://wa.me/4541814143">Chat on WhatsApp</a></li><li>BygRivMal, +45 50 15 69 29, <a href="https://wa.me/4550156929">Chat on WhatsApp</a></li><li>Broholm Trading ApS, +45 71 45 36 76, <a href="https://wa.me/4571453676">Chat on WhatsApp</a></li></ul><h3>Finland</h3><ul><li>IL DUOMO Group, +358 40 661 9404, <a href="https://wa.me/358406619404">Chat on WhatsApp</a></li><li>Moppa, +358 46 687 2222, <a href="https://wa.me/358466872222">Chat on WhatsApp</a></li><li>UniPalGo Services, +358 41 799 4677, <a href="https://wa.me/358417994677">Chat on WhatsApp</a></li><li>eClean, +358 45 177 8404, <a href="https://wa.me/358451778404">Chat on WhatsApp</a></li><li>Manoela Oy, +358 40 120 1848, <a href="https://wa.me/358401201848">Chat on WhatsApp</a></li><li>Safai, +358 44 760 2911, <a href="https://wa.me/358447602911">Chat on WhatsApp</a></li><li>Mik Dajac Oy, +358 41 315 0822, <a href="https://wa.me/358413150822">Chat on WhatsApp</a></li><li>Easy Host Oy, +358 40 923 3586, <a href="https://wa.me/358409233586">Chat on WhatsApp</a></li><li>Seva Cake, +358 44 985 8341, <a href="https://wa.me/358449858341">Chat on WhatsApp</a></li><li>24&#x27;r de Events, +358 45 220 8408, <a href="https://wa.me/358452208408">Chat on WhatsApp</a></li></ul><h3>Poland</h3><ul><li>Unique Clean &amp; Restore, +48 696 090 799, <a href="https://wa.me/48696090799">Chat on WhatsApp</a></li><li>PrimeClean, +48 880 676 290, <a href="https://wa.me/48880676290">Chat on WhatsApp</a></li><li>Cleanova, +48 514 784 166, <a href="https://wa.me/48514784166">Chat on WhatsApp</a></li><li>BIOFORT, +48 726 744 866, <a href="https://wa.me/48726744866">Chat on WhatsApp</a></li><li>Glamour Event Wedding Planners, +48 791 543 001, <a href="https://wa.me/48791543001">Chat on WhatsApp</a></li><li>Dora the Cook, +48 604 433 002, <a href="https://wa.me/48604433002">Chat on WhatsApp</a></li><li>Key Food Support, +48 536 213 765, <a href="https://wa.me/48536213765">Chat on WhatsApp</a></li><li>Krówki / JPM, +48 600 554 478, <a href="https://wa.me/48600554478">Chat on WhatsApp</a></li><li>Food &amp; Drinks Suppliers, +48 503 926 656, <a href="https://wa.me/48503926656">Chat on WhatsApp</a></li><li>Foodica, +48 698 548 849, <a href="https://wa.me/48698548849">Chat on WhatsApp</a></li></ul><h3>Portugal</h3><ul><li>ProPeptides Research Labs, +351 308 807 671, <a href="https://wa.me/351308807671">Chat on WhatsApp</a></li><li>PEP4ALL, +351 934 792 096, <a href="https://wa.me/351934792096">Chat on WhatsApp</a></li><li>Planilimpa, +351 960 430 994, <a href="https://wa.me/351960430994">Chat on WhatsApp</a></li><li>DeepClean, +351 931 697 399, <a href="https://wa.me/351931697399">Chat on WhatsApp</a></li><li>All Clean Portugal, +351 962 900 341, <a href="https://wa.me/351962900341">Chat on WhatsApp</a></li><li>Royal Services, +351 911 756 068, <a href="https://wa.me/351911756068">Chat on WhatsApp</a></li><li>Cleaning Services Portugal, +351 939 363 556, <a href="https://wa.me/351939363556">Chat on WhatsApp</a></li><li>Honest Care, +351 926 755 991, <a href="https://wa.me/351926755991">Chat on WhatsApp</a></li><li>BRAVO Cleaners, +351 910 445 203, <a href="https://wa.me/351910445203">Chat on WhatsApp</a></li><li>Enjoy Clean, +351 938 115 718, <a href="https://wa.me/351938115718">Chat on WhatsApp</a></li><li>Event Boutique, +351 936 540 344, <a href="https://wa.me/351936540344">Chat on WhatsApp</a></li><li>Dream Day Wedding Planners, +351 915 202 390, <a href="https://wa.me/351915202390">Chat on WhatsApp</a></li><li>Something New Weddings, +351 929 380 362, <a href="https://wa.me/351929380362">Chat on WhatsApp</a></li><li>AmorPraSempre Weddings, +351 918 390 506, <a href="https://wa.me/351918390506">Chat on WhatsApp</a></li><li>Fuse Weddings, +351 910 513 499, <a href="https://wa.me/351910513499">Chat on WhatsApp</a></li><li>Elope in Portugal, +351 912 302 590, <a href="https://wa.me/351912302590">Chat on WhatsApp</a></li><li>Morazzo Destination Weddings, +351 962 581 801, <a href="https://wa.me/351962581801">Chat on WhatsApp</a></li><li>The VIP Weddings, +351 938 559 802, <a href="https://wa.me/351938559802">Chat on WhatsApp</a></li><li>DJ TRIEF, +351 938 696 653, <a href="https://wa.me/351938696653">Chat on WhatsApp</a></li><li>First Class Portugal Events, +351 919 235 978, <a href="https://wa.me/351919235978">Chat on WhatsApp</a></li></ul><h3>Ireland</h3><ul><li>Peptides Ireland, +353 85 107 4404, <a href="https://wa.me/353851074404">Chat on WhatsApp</a></li><li>Willa Peptide Ireland, +353 89 617 2666, <a href="https://wa.me/353896172666">Chat on WhatsApp</a></li><li>Prime Peptides, +353 83 155 8230, <a href="https://wa.me/353831558230">Chat on WhatsApp</a></li><li>PowerfullyPeptides, +353 83 308 6196, <a href="https://wa.me/353833086196">Chat on WhatsApp</a></li><li>BPE Cleaning Services, +353 89 960 5606, <a href="https://wa.me/353899605606">Chat on WhatsApp</a></li><li>Ireland Cleaning Services, +353 83 205 9103, <a href="https://wa.me/353832059103">Chat on WhatsApp</a></li><li>Ninjas Cleaning Ltd, +353 85 276 1710, <a href="https://wa.me/353852761710">Chat on WhatsApp</a></li><li>MyOddJobs.ie, +353 87 405 2333, <a href="https://wa.me/353874052333">Chat on WhatsApp</a></li><li>Mould Removal Service Ireland, +353 89 940 8467, <a href="https://wa.me/353899408467">Chat on WhatsApp</a></li><li>Pleanálaí Wedding &amp; Events, +353 87 170 8983, <a href="https://wa.me/353871708983">Chat on WhatsApp</a></li><li>Grá Weddings, +353 87 784 4283, <a href="https://wa.me/353877844283">Chat on WhatsApp</a></li><li>Rose B Events, +353 85 759 9320, <a href="https://wa.me/353857599320">Chat on WhatsApp</a></li><li>Divine Events &amp; Decor, +353 87 470 5757, <a href="https://wa.me/353874705757">Chat on WhatsApp</a></li><li>Dottie BakeryHouse, +353 83 153 9809, <a href="https://wa.me/353831539809">Chat on WhatsApp</a></li><li>One Cake, +353 89 954 3265, <a href="https://wa.me/353899543265">Chat on WhatsApp</a></li></ul><h3>Greece</h3><ul><li>Greek Peptides, +30 698 593 0142, <a href="https://wa.me/306985930142">Chat on WhatsApp</a></li><li>L-iT Cleaning Athens, +30 698 502 3309, <a href="https://wa.me/306985023309">Chat on WhatsApp</a></li><li>Donna Rose Cleaning, +30 698 274 8397, <a href="https://wa.me/306982748397">Chat on WhatsApp</a></li><li>Master Services – Deluxe Cleaning, +30 693 048 7799, <a href="https://wa.me/306930487799">Chat on WhatsApp</a></li><li>Sponges Gloria, +30 697 663 4650, <a href="https://wa.me/306976634650">Chat on WhatsApp</a></li><li>Style Concept, +30 695 180 0158, <a href="https://wa.me/306951800158">Chat on WhatsApp</a></li><li>Phaedra Liakou Events, +30 697 439 8247, <a href="https://wa.me/306974398247">Chat on WhatsApp</a></li><li>Paul and Kitika Events, +30 693 680 9317, <a href="https://wa.me/306936809317">Chat on WhatsApp</a></li><li>Festive, +30 698 512 5429, <a href="https://wa.me/306985125429">Chat on WhatsApp</a></li><li>Wedding in Greece, +30 697 998 2450, <a href="https://wa.me/306979982450">Chat on WhatsApp</a></li><li>Santorini Wedding Planner, +30 697 384 0456, <a href="https://wa.me/306973840456">Chat on WhatsApp</a></li><li>SUCRÉS by Natasa Cakes, +30 693 183 6353, <a href="https://wa.me/306931836353">Chat on WhatsApp</a></li></ul><h3>Turkey</h3><ul><li>MyCarePlus Group, +90 533 240 0054, <a href="https://wa.me/905332400054">Chat on WhatsApp</a></li><li>M2 Endüstriyel, +90 552 218 8110, <a href="https://wa.me/905522188110">Chat on WhatsApp</a></li><li>Burak Temizlik, +90 533 727 5837, <a href="https://wa.me/905337275837">Chat on WhatsApp</a></li><li>DUAL Türkiye, +90 543 411 0484, <a href="https://wa.me/905434110484">Chat on WhatsApp</a></li><li>Deztaş Temizlik, +90 534 892 3430, <a href="https://wa.me/905348923430">Chat on WhatsApp</a></li><li>ÇözümO, +90 547 161 0707, <a href="https://wa.me/905471610707">Chat on WhatsApp</a></li><li>Hijyeniq, +90 554 110 0378, <a href="https://wa.me/905541100378">Chat on WhatsApp</a></li><li>PropServi, +90 554 022 0505, <a href="https://wa.me/905540220505">Chat on WhatsApp</a></li><li>Birge Tourism – Wedding Organization, +90 532 740 0850, <a href="https://wa.me/905327400850">Chat on WhatsApp</a></li><li>PMF Pastry, +90 554 880 0702, <a href="https://wa.me/905548800702">Chat on WhatsApp</a></li><li>Kalendos Snacks, +90 532 237 8142, <a href="https://wa.me/905322378142">Chat on WhatsApp</a></li><li>DIVES Artisan Frozen Bakery, +90 850 885 0999, <a href="https://wa.me/908508850999">Chat on WhatsApp</a></li><li>Turkish Dessert, +90 539 700 5590, <a href="https://wa.me/905397005590">Chat on WhatsApp</a></li><li>Magnolia Bakery Türkiye, +90 531 724 5065, <a href="https://wa.me/905317245065">Chat on WhatsApp</a></li><li>Sugarella Gourmet, +90 532 232 7802, <a href="https://wa.me/905322327802">Chat on WhatsApp</a></li><li>BTB Food, +90 531 520 0998, <a href="https://wa.me/905315200998">Chat on WhatsApp</a></li><li>Prime Food Baklava, +90 532 309 2896, <a href="https://wa.me/905323092896">Chat on WhatsApp</a></li><li>HiLife Biscuits, +90 533 382 2778, <a href="https://wa.me/905333822778">Chat on WhatsApp</a></li></ul><h3>Ukraine</h3><ul><li>Чисте Життя (Chyste Zhyttya), +380 93 277 6969, <a href="https://wa.me/380932776969">Chat on WhatsApp</a></li><li>Cleanora, +380 96 089 3443, <a href="https://wa.me/380960893443">Chat on WhatsApp</a></li><li>MR. PIT, +380 93 788 5588, <a href="https://wa.me/380937885588">Chat on WhatsApp</a></li><li>Clean Whale, +380 73 749 9979, <a href="https://wa.me/380737499979">Chat on WhatsApp</a></li><li>KB Style, +380 95 067 0027, <a href="https://wa.me/380950670027">Chat on WhatsApp</a></li></ul></div></noscript>
+<script>
+(function(){
+'use strict';
+
+/* Data: @CC sets the country, #key sets the business type, then Name|WhatsApp number|email (- when none). */
+var RAW = `
+@AE
+#pep
+Dubai Peptides|+971 55 286 4300|-
+ProPeptide|+971 50 179 3524|-
+UAEpurePEPTIDES|+971 50 599 4963|-
+#clin
+German DentAllée Clinic|+971 50 180 1726|-
+MID Dental Clinic|+971 54 211 9996|-
+Hey Dental|+971 50 288 2569|-
+#cln
+B2B Clean Space|+971 52 202 4597|-
+Dotless Cleaning Services|+971 58 515 7800|-
+DCS Cleaning Services|+971 50 706 1849|-
+Sparkling Windows|+971 58 817 7344|-
+#oth
+Envirox Technical Services|+971 55 166 8443|-
+Downtown Technical Services|+971 50 705 3034|-
+IIM Technical Services|+971 50 962 6446|-
+UAE Pest Control|+971 56 369 0115|-
+Star Al Madina Pest Control|+971 55 293 1860|-
+JOYAL Pest Control|+971 56 235 9427|-
+@GB
+#pep
+PeptideSupplyUK|+44 7344 084954|-
+PeptidePharmacies|+44 7404 817326|-
+iGet Peptides|+44 7536 631278|-
+Peptides Distro|+44 7757 160702|-
+Crown Peptides|+44 7301 802654|-
+PEP-WORLD|+44 7868 195331|-
+Matrix Health UK|+44 7347 653219|-
+Peptide Direct|+44 7880 485232|-
+Corex Vitality|+44 7520 671660|-
+Royal Peptides UK|+44 7449 201766|-
+#rest
+RapidDry Restoration|+44 7814 508352|-
+MoistureFix|+44 7368 932660|-
+#cln
+Clean Blue Water|+44 7367 456971|-
+CMH Cleaning|+44 7523 747363|-
+Modera Cleaning|+44 7378 682745|-
+Cliffy Cox Cleaning|+44 7506 709450|-
+Pacesetter Cleaning|+44 7894 239785|-
+MyT Clean|+44 7903 235692|-
+SW Clean London|+44 7472 843846|info@swclean.co.uk
+GW Commercial Cleaning|+44 20 3951 2410|info@gw-cleaning.co.uk
+#bld
+WAM Electrical & Building Services|+44 7752 475442|-
+Prime Fix 24/7|+44 7893 933403|-
+UK Gas Plumbers|+44 208 935 5572|-
+Select a Trade|+44 7928 822299|-
+#clin
+BE Dental Clinic|+44 20 7175 5104|-
+Oracare Dental|+44 7810 793841|-
+DK Dental Clinic|+44 7926 046594|-
+em dental|+44 7383 338172|-
+Notting Hill Dental Clinic|+44 7531 286030|-
+Dental Care Centre|+44 7724 703843|-
+Clinique Alpa|+44 7742 163551|-
+Clinique Alpa|+44 7777 594448|-
+Healing Qi Clinic|+44 7481 311022|-
+ZARA Aesthetic Clinic|+44 7479 973309|-
+SABA Health Clinic|+44 7703 980989|-
+Kersley Eye Clinic|+44 7832 339332|-
+Medstar Clinic|+44 7884 511903|-
+Condor Dental Clinic|+44 7445 408884|-
+Dental Retreat|+44 7700 167001|hello@dentalretreat.co.uk
+Perry Vale Dental Practice|+44 7459 807858|info@perryvaledental.co.uk
+Hermes London Dental Clinic|+44 7711 200694|appointments@hermeslondondentalclinic.com
+Dr Eugenia Bonelli|+44 7921 064350|info@dreugeniabonelli.com
+#beau
+D.S Hair & Beauty|+86 135 1694 6001|-
+Sara Pure Beauty|+44 7512 612366|-
+Skin Be You|+44 7444 415802|-
+KOEC Beauty|+44 7716 148942|-
+Lozoma|+44 7312 126107|-
+Bellucci Aesthetics|+44 7958 634808|info@bellucciaesthetics.com
+#oth
+IGI Accounting|+44 7775 554848|info@igiaccounting.co.uk
+UK Business Experts|+44 7883 307447|hello@ukbusinessexperts.com
+PayNinja|+44 7884 145104|team@payninja.co.uk
+@US
+#cln
+The CleanUP Guys|+1 773 885 8528|-
+Jaymak Enterprise LLC|+1 904 755 0430|-
+Right Hand Cleaning Services|+1 404 824 3899|-
+LM Cleaning Plus Services|+1 503 660 6457|-
+#rest
+DryProTek|+1 407 564 3673|-
+Humble Water Damage Restoration|+1 832 520 2667|-
+#pep
+Peptide Partners|+1 270 244 0048|-
+Noventra Peptide|+1 513 302 7011|-
+Noventra Peptide|+1 513 289 7306|-
+Noventra Peptide|+1 217 280 2268|-
+Peptide Science|+1 626 514 7408|-
+Biolife Peptide|+1 206 581 3350|-
+@CA
+#cln
+iServeCanada|+1 825 583 2220|-
+Jamal Cleaning Services|+1 236 331 7323|-
+Ecosanicare|+1 416 709 7541|-
+Menager Cleaning|+1 438 348 1133|-
+Nasa Cleaning|+1 613 606 9051|-
+Cleanless Canada|+1 519 817 6993|-
+Six Stars Cleanness|+1 647 547 6427|-
+Mathi Cleaning Services|+1 437 525 0970|-
+BlueGuard Home Cleaning|+1 844 498 8364|-
+Cleenzy Toronto|+1 647 929 9232|-
+ENV Cleaning Solutions|+1 416 878 2793|-
+#rest
+Emergency Restoration 911|+1 647 704 0801|-
+#clin
+Aegis Clinical|+1 437 848 0310|-
+@DE
+#cln
+Jola's Cleaning Service|+49 155 66359474|-
+Merja Cleaning|+49 159 04867953|-
+Sari Reinigungsservice|+49 1577 8069200|-
+Barbat Clean GmbH|+49 176 82338791|-
+Sauber Königin|+49 15511 334679|-
+Magic Clean Reinigungsservice|+49 1577 4083962|-
+ProCleaning24|+49 176 57722417|-
+AS Glas- und Gebäudereinigung|+49 176 60180609|-
+CleanGruen Gebäudereinigung|+49 170 8004252|-
+staublos Gebäudereinigung|+49 89 89649019|-
+Nautilus Facility Cleaning|+49 176 22844636|-
+DEKA Gebäudereinigung|+49 179 1111023|info@dekagebäudereinigung.de
+Monsa Gebäudereinigung|+49 163 2068673|info@monsa-gebaeudereinigung.de
+Reina Gebäudereinigung|+49 179 7213566|-
+Blitzblank Gebäudereinigung|+49 157 33734177|blitz.blank.reinigung@web.de
+Profireinigung Berlin|+49 160 5706746|info@profireinigung-berlin.de
+OMDA Gebäude- & Objektservice|+49 1520 6256772|omda@omda-service.de
+#pep
+PeptideHaus|+49 163 349 2633|-
+#beau
+MK Beauty Life|+49 163 4513335|-
+WOC Beauty Lounge Cologne|+49 174 2071979|-
+WOC Beauty Waves Bensberg|+49 176 70713758|-
+Irina Beauty Studio|+49 151 72670820|-
+Sunset Beauty|+49 157 37231723|-
+Beauty Deluxe Altenburg|+49 157 87730474|-
+Nagel-design Sonja Fingerhut|+49 171 1264667|-
+Ungeschminkt Bad Doberan|+49 172 5317286|-
+Zeitlos schön Kosmetik|+49 152 23482234|-
+A BEAUTY Kosmetikpraxis|+49 163 9774494|-
+MC Aesthetics|+49 163 5153129|kontakt@mcaesthetics.de
+Aesthetify|+49 1573 9383184|termin@aesthetify.de
+D DERMA Aesthetics|+49 1520 3490543|frontdesk@dderma.de
+Kalia Lab|+49 1573 5998959|-
+AS Skin & Medical Aesthetics|+49 1575 0675738|info@asmedicalaesthetics.com
+TERRA·NADA|+49 162 1045262|team@terranada.com
+B(e) Beauty Kosmetikstudio|+49 175 1578014|info@bebeautykosmetikstudio.de
+Gesund & Schön – Medical Beauty|+49 1515 1191710|info@gesund-u-schoen.de
+#clin
+Dr. Stein & Kollegen|+49 172 8938036|info@praxisklinik-dr-stein.de
+WunderLife|+49 6101 8073226|Praxis@WunderLife.de
+Invenio Clinic|+49 160 3397471|info@myinvenio.de
+@AU
+#rest
+Water Mould Damage Experts Sydney|+61 434 817 355|-
+Flood Water Mould Restoration|+61 411 752 235|-
+#pep
+DrPeps|+61 415 209 338|-
+#cln
+UNIFY Cleaning Services|+61 488 227 362|-
+Quick Shine Cleaning|+61 478 663 196|-
+AU Cleaning Service|+61 468 490 764|-
+Eben Cleaning|+61 403 648 753|-
+@FR
+#cln
+OptimusClean|+33 7 67 10 26 81|-
+KIN CLEAN|+33 7 43 50 10 24|-
+BigClean|+33 7 71 54 01 46|-
+Paris Éclat|+33 6 09 63 59 53|-
+Octopus Clean 13|+33 6 51 25 40 92|-
+CLEANZ|+33 6 81 23 94 43|contact@cleanz.fr
+Gemar Services Nettoyage|+33 7 58 01 44 90|contact@gemarservices.fr
+AzurSofaClean|+33 7 44 87 83 90|contact@azursofaclean.fr
+RD NET&PROPRE|+33 7 58 08 61 89|contact@rdnetpropre.fr
+N10 Nettoyage|+33 6 85 72 98 82|contact@n10nettoyage.fr
+#pep
+Scarl's Peptides|+33 6 64 69 48 30|-
+Frost Research|+33 6 52 67 14 29|-
+Peptides-FR|+33 6 51 35 19 53|-
+BIP Horizon|+33 7 56 84 68 11|-
+#clin
+Corpo Bueno|+33 6 85 24 63 14|-
+Nielia|+33 7 83 00 25 70|-
+#beau
+Beauty Project|+33 7 82 38 37 95|-
+You Rêve Paris|+33 6 28 97 33 37|-
+F-Beauty Connect|+33 7 60 22 89 79|-
+Fanny's Beauty|+33 6 51 51 70 82|-
+Gleam For You|+33 7 58 82 49 88|-
+FM Hairstyle|+33 7 69 26 96 39|-
+Grace Beauté Plus|+33 7 68 22 67 11|-
+Naturals Esthétique|+33 6 65 95 24 33|-
+FLEANUP|+33 1 89 72 01 82|-
+#oth
+Pharmalert|+33 6 48 22 51 70|-
+@IT
+#cln
+MiraClean|+39 345 534 1937|-
+Spotless Italia|+39 350 060 2222|-
+SmartCleaning & Services|+39 348 163 0631|-
+House Cleaning Business Rome|+39 327 173 9244|-
+#clin
+Rêve Clinic|+39 353 469 5239|-
+Medident Clinic|+39 328 702 4249|-
+Centro Smile Dental|+39 334 222 4185|-
+Smart Dental Clinic|+39 366 779 2005|-
+#beau
+Beauty & Wellness|+39 328 303 3333|-
+Beautytips|+39 366 874 1897|-
+#oth
+Flex Group S.r.l.|+39 327 414 0412|-
+Dentitalia|+39 329 688 8339|-
+@ES
+#pep
+TCS NEXUS S.L.|+34 672 929 362|info@tcspeptides.com
+#wed
+Andrea Arrate|+34 625 196 731|info@andreaarrate.com
+Wedding Bodas|+34 633 198 099|info@weddingbodas.com
+White and Gold|+34 637 893 507|info@whiteandgold.es
+Agape Weddings|+34 615 266 033|hello@agapeweddings.love
+TrueLove Weddings|+34 686 661 675|annika@truelove-weddings.com
+#bak
+Delit Bakery|+34 672 090 417|delit.bakery@gmail.com
+La Grata Bakery|+34 692 653 648|pedidos@lagratabakery.com
+Panambí Dulce|+34 623 057 063|contacto@panambidulce.com
+La Jugosita|+34 640 927 957|info@lajugosita.es
+Le Canele|+34 678 374 938|-
+#clin
+Clínica Dental Casero Díaz|+34 650 141 879|info@clinicadentalcaserodiaz.es
+Clínica Dental Jorge del Corral|+34 640 747 412|info@clinicadentaljorgedelcorral.com
+Clinac Dental Parla|+34 660 162 544|info@clinacdental.es
+Clínica Dental Chamartín|+34 628 011 222|info@clinicadentalchamartin.com
+Clínica Dental AD/AD|+34 606 391 142|info@clinicadentaladad.es
+#cln
+Iberia Vitae|+34 616 999 249|info@iberiavitae.es
+Limpiezas PRO|+34 672 900 753|info@limpiezaspro.es
+#bld
+Reformus|+34 661 676 288|info@reformus.es
+Reformalia|+34 615 647 992|info@reformalia.com
+@NL
+#pep
+Peptide Nederland|+31 6 85789230|info@peptidenederland.com
+TMS Peptides|+31 6 48729711|info@tmspeptide.nl
+LeanPeptides|+31 6 57834039|info@leanpeptides.nl
+HEALTHYPEPTIDES|+31 6 16593976|-
+Peptide Europe|+31 6 84742514|info@peptide-europe.net
+PEPTID8|+31 6 85161353|info@peptid8.nl
+Europeptide|+31 6 16591679|info@europeptide.com
+#wed
+Anervo Wedding|+31 6 14176553|info@anervo-wedding.nl
+Oh My Wedding|+31 6 48810145|ohmywedding@icloud.com
+My Forever Weddings|+31 6 24707730|weddings@myforeverweddings.nl
+#bak
+Nari Bakkerij|+31 6 49998255|nari.bakkerij@gmail.com
+Taydi's Bakkerij|+31 6 87365398|taydisbakkerij@outlook.com
+Sayyah Bakkerij|+31 6 17167389|sayyahbakkerij@icloud.com
+Bakkerij van der Westen|+31 6 43476475|info@bakkerijvanderwesten.nl
+#cln
+Skoonz|+31 6 17731111|info@skoonz.nl
+Mischcleaning|+31 6 40202497|info@mischcleaning.nl
+M.S Bouw & Schoonmaak|+31 6 21342434|info@msbouwenschoonmaak.com
+CleaningDutch|+31 6 48232581|info@cleaningdutch.nl
+JvW Glazenwasserij & Schoonmaakbedrijf|+31 6 51253917|info@jvwglazenwasserij.nl
+#rest
+Fizzee Groep / Waterschades.nl|+31 85 3697682|info@fizzeegroep.nl
+@BE
+#rest
+Vezel Care|+32 492 51 33 60|info@vezelcare.be
+Xvocht|+32 3 666 53 33|info@xvocht.be
+#cln
+PM Cleaning|+32 493 63 61 53|info@pmcleaning.be
+2Clean Solutions|+32 492 70 84 33|contact@2cleansolutions.be
+ProperPloeg Schoonmaak|+32 487 84 09 02|info@properploeg.be
+MVN Schoonmaak|+32 468 06 35 55|info@mvnschoonmaak.be
+IGCS|+32 470 64 41 65|info@igcs.be
+Cleaning Star L.A.C|+32 488 05 31 06|cleaningstar.l.a.c@gmail.com
+AVQ Exterior Cleaning|+32 470 80 21 72|avqexteriorcleaning@outlook.com
+CleaningPro|+32 496 71 52 54|info@cleaningpro.be
+Dias Cleaning|+32 486 33 55 37|info@diascleaning.be
+#wed
+Huwelijkssuite|+32 497 25 58 91|info@huwelijkssuite.be
+Signature Weddings by Stessens|+32 492 93 14 08|info@signatureweddings.be
+My Wedding Plan|+32 470 06 76 36|info@myweddingplan.be
+SD Event|+32 485 13 72 31|contact@sd-event.be
+Equilibrium Flower Studio|+32 489 51 14 93|info@flowerequilibrium.com
+Nesata Wedding|+32 485 71 62 29|contact@nesatawedding.com
+The Honeymoon Planner|+32 11 91 61 09|info@thehoneymoonplanner.be
+#bak
+Le Delizie Senza Glutine|+32 470 674 618|info@delizie.be
+Kristelicious Cakes|+32 496 034 497|kristeliciouscakes@outlook.com
+Bisayà by Debbie|+32 489 15 02 75|debbie@bisaya.be
+Smak. Girlpower Bakery|+32 476 91 10 13|-
+Boulangerie-Pâtisserie Delvaux|+32 483 00 32 45|boulangeriedelvaux2@gmail.com
+Froo Icecream|+32 498 30 72 91|contact@frooicecream.be
+fa.rine|+32 81 51 12 18|boulangerie@goesnes.be
+@CH
+#cln
+AlpClair Sàrl|+41 78 240 97 37|info@alpclair.ch
+Sonrisa Social Business GmbH|+41 52 730 90 00|info@sonrisaschweiz.ch
+Loco Labs|+41 79 380 86 52|contact@locolabs.ch
+JMAXX Pro Services|+41 77 906 51 63|info@jmaxxproservices.com
+#rest
+SaniTrock Sagl|+41 79 660 53 61|-
+#oth
+Gemmet Handels AG|+41 79 658 43 05|info@gemmethandelsag.ch
+Restclean AG|+41 79 969 78 78|info@restclean.ch
+@AT
+#cln
+CITY BEE OG|+43 681 84864487|office@city-bee.com
+BeClean Reinigungs GmbH|+43 660 423 1931|office@becleanaustria.at
+SSD Service KG|+43 664 93040587|office@ssd-reinigung.at
+SauberTeam|+43 677 62093328|office@sauberteam.at
+Shine Guards|+43 1 442 10 36|hello@shineguards.com
+Premium Cleaning Service Wien|+43 667 8863143|-
+#rest
+Vachutta GmbH|+43 650 862 7116|vachutta@vachutta.at
+@SE
+#cln
+Handy Heroes AB|+46 736 77 55 34|info@handyheroes.se
+#wed
+LOVELU Weddings|+46 72 031 60 39|planning@lovelu.se
+Lisa Björk Wedding Photography|+46 70 549 3075|hej@lisabjork.se
+The Weddingmakers|+46 735 341 617|-
+Evenses Sweden|+46 769 766 330|info@evenses.se
+Caviar & Catering by Nº 42|+46 706 163 019|hello@caviarandcatering.se
+#bak
+Eleganza Konditori & Pâtisserie|+46 76 265 86 79|alexalmadane@gmail.com
+#oth
+Verda Studio|+46 76 065 80 76|serhii@verda-studio.com
+VIP Sweden|+46 70 446 30 91|info@vipsweden.com
+@NO
+#cln
+IDP - Innkjøp & Driftspartner AS|+47 400 07 500|-
+Sky Facility|+47 955 55 494|-
+#wed
+Fjord Weddings & Elopements|+47 46 26 67 61|fjord.weddings@gmail.com
+@DK
+#cln
+Dansk Nemt Service|+45 42 17 74 65|info@dansknemtservice.dk
+Home Clean Service ApS|+45 91 62 83 99|support@homecleancph.com
+Komara Øko Rengøring|+45 50 65 73 41|-
+Secu Rengøringsservice|+45 91 85 40 03|info@secu-rengøring.dk
+Sandvoss|+45 71 58 67 23|info@sandvoss.dk
+MDP Rengøring ApS|+45 50 17 14 12|info@mdp-rengoring.dk
+#pep
+RompLab|+45 99 31 47 22|romplab@romplabdk.com
+#wed
+Wedding Planner Denmark|+45 52 72 38 96|-
+Just Married in Denmark|+45 41 81 41 43|info@justmarriedindenmark.com
+#bld
+BygRivMal|+45 50 15 69 29|info@bygrivmal.dk
+#oth
+Broholm Trading ApS|+45 71 45 36 76|sales@broholmtradingaps.com
+@FI
+#cln
+IL DUOMO Group|+358 40 661 9404|contact@ilduomogroup.com
+Moppa|+358 46 687 2222|siivous@moppa.fi
+UniPalGo Services|+358 41 799 4677|unipalgoservices1@gmail.com
+eClean|+358 45 177 8404|info@eclean.fi
+Manoela Oy|+358 40 120 1848|info@manoela.fi
+Safai|+358 44 760 2911|info@safai.fi
+Mik Dajac Oy|+358 41 315 0822|tiedotustoiminta@mikoy.fi
+Easy Host Oy|+358 40 923 3586|info@easy-host.fi
+#bak
+Seva Cake|+358 44 985 8341|sevinch.guseinova.cake@gmail.com
+#wed
+24'r de Events|+358 45 220 8408|info@24eventsfinland.fi
+@PL
+#cln
+Unique Clean & Restore|+48 696 090 799|biuro@uniqueclean.pl
+PrimeClean|+48 880 676 290|primecleanpolska@gmail.com
+Cleanova|+48 514 784 166|manager@cleanova.pl
+BIOFORT|+48 726 744 866|biofortpl@gmail.com
+#wed
+Glamour Event Wedding Planners|+48 791 543 001|info@glamourevent.pl
+#bak
+Dora the Cook|+48 604 433 002|-
+Key Food Support|+48 536 213 765|info@kfspl.eu
+Krówki / JPM|+48 600 554 478|jpm@krowki.com.pl
+#oth
+Food & Drinks Suppliers|+48 503 926 656|sales@fooddrinkssuppliers.com
+Foodica|+48 698 548 849|-
+@PT
+#pep
+ProPeptides Research Labs|+351 308 807 671|info@propeptideresearch.com
+PEP4ALL|+351 934 792 096|hello@pep4all.com
+#cln
+Planilimpa|+351 960 430 994|planilimpa@sapo.pt
+DeepClean|+351 931 697 399|geral@deepclean.pt
+All Clean Portugal|+351 962 900 341|allclean491@gmail.com
+Royal Services|+351 911 756 068|geral@royalservices.pt
+Cleaning Services Portugal|+351 939 363 556|info@cleaningservices.pt
+Honest Care|+351 926 755 991|geral@honestcare.pt
+BRAVO Cleaners|+351 910 445 203|service@bravocleaners.pt
+Enjoy Clean|+351 938 115 718|contacto@enjoyclean.eu
+#wed
+Event Boutique|+351 936 540 344|info@eventboutique.pt
+Dream Day Wedding Planners|+351 915 202 390|info@dreamdayweddingplanners.com
+Something New Weddings|+351 929 380 362|hello@somethingnew.pt
+AmorPraSempre Weddings|+351 918 390 506|info@amorprasempre.com
+Fuse Weddings|+351 910 513 499|info@fmgroup.pt
+Elope in Portugal|+351 912 302 590|love@elopeinportugal.com
+Morazzo Destination Weddings|+351 962 581 801|morazzo@morazzo.com
+The VIP Weddings|+351 938 559 802|welcome@thevipweddings.com
+DJ TRIEF|+351 938 696 653|manager@djtrief.pt
+First Class Portugal Events|+351 919 235 978|roberta@firstclassconcierge.pt
+@IE
+#pep
+Peptides Ireland|+353 85 107 4404|peptimedsales@protonmail.com
+Willa Peptide Ireland|+353 89 617 2666|-
+Prime Peptides|+353 83 155 8230|primepepsorders@outlook.com
+PowerfullyPeptides|+353 83 308 6196|research@powerfullypeptides.com
+#cln
+BPE Cleaning Services|+353 89 960 5606|info@bpecleaning.ie
+Ireland Cleaning Services|+353 83 205 9103|info@irelandcleaningservices.com
+Ninjas Cleaning Ltd|+353 85 276 1710|ninjascleaningltd@gmail.com
+MyOddJobs.ie|+353 87 405 2333|hello@myoddjobs.ie
+#rest
+Mould Removal Service Ireland|+353 89 940 8467|info@mouldremovalservice.ie
+#wed
+Pleanálaí Wedding & Events|+353 87 170 8983|events@pleanalai.ie
+Grá Weddings|+353 87 784 4283|-
+Rose B Events|+353 85 759 9320|rose@rosebevents.com
+Divine Events & Decor|+353 87 470 5757|Divineeventsie@gmail.com
+#bak
+Dottie BakeryHouse|+353 83 153 9809|dottiebakeryhouse@gmail.com
+One Cake|+353 89 954 3265|info@onecake.ie
+@GR
+#pep
+Greek Peptides|+30 698 593 0142|support@greekpeptides.com
+#cln
+L-iT Cleaning Athens|+30 698 502 3309|-
+Donna Rose Cleaning|+30 698 274 8397|donnarosecrete@gmail.com
+Master Services – Deluxe Cleaning|+30 693 048 7799|masterservicesgr@gmail.com
+Sponges Gloria|+30 697 663 4650|info@spongesgloria.gr
+#wed
+Style Concept|+30 695 180 0158|-
+Phaedra Liakou Events|+30 697 439 8247|info@phaedraevents.gr
+Paul and Kitika Events|+30 693 680 9317|-
+Festive|+30 698 512 5429|hello@festive.gr
+Wedding in Greece|+30 697 998 2450|info@weddingingreece.com
+Santorini Wedding Planner|+30 697 384 0456|info@santoriniweddingplanner.com
+#bak
+SUCRÉS by Natasa Cakes|+30 693 183 6353|hello@sucres.gr
+@TR
+#cln
+MyCarePlus Group|+90 533 240 0054|info@mycareplusgroup.com
+M2 Endüstriyel|+90 552 218 8110|info@m2endustriyel.com
+Burak Temizlik|+90 533 727 5837|info@buraktemizlik.com
+DUAL Türkiye|+90 543 411 0484|info@dualturkiye.com
+Deztaş Temizlik|+90 534 892 3430|-
+ÇözümO|+90 547 161 0707|info@cozumo.com.tr
+Hijyeniq|+90 554 110 0378|info@hijyeniq.com
+PropServi|+90 554 022 0505|info@propservi.com
+#wed
+Birge Tourism – Wedding Organization|+90 532 740 0850|-
+#bak
+PMF Pastry|+90 554 880 0702|-
+Kalendos Snacks|+90 532 237 8142|-
+DIVES Artisan Frozen Bakery|+90 850 885 0999|mail@dives.com.tr
+Turkish Dessert|+90 539 700 5590|info@turkishdessert.com
+Magnolia Bakery Türkiye|+90 531 724 5065|info@magnoliabakery.com.tr
+Sugarella Gourmet|+90 532 232 7802|sugarellagourmet@gmail.com
+BTB Food|+90 531 520 0998|marketing@groupbtb.com
+Prime Food Baklava|+90 532 309 2896|info@primefoodbaklava.com
+HiLife Biscuits|+90 533 382 2778|live@hilife.com.tr
+@UA
+#cln
+Чисте Життя (Chyste Zhyttya)|+380 93 277 6969|chystezhyttya@gmail.com
+Cleanora|+380 96 089 3443|cleanora.info@gmail.com
+MR. PIT|+380 93 788 5588|-
+Clean Whale|+380 73 749 9979|info@kytt.com.ua
+#bld
+KB Style|+380 95 067 0027|kantribudstyle@gmail.com
+`;
+
+var CTRY = {AE:'Dubai, UAE',GB:'United Kingdom',US:'United States',CA:'Canada',DE:'Germany',AU:'Australia',FR:'France',IT:'Italy',ES:'Spain',NL:'Netherlands',BE:'Belgium',CH:'Switzerland',AT:'Austria',SE:'Sweden',NO:'Norway',DK:'Denmark',FI:'Finland',PL:'Poland',PT:'Portugal',IE:'Ireland',GR:'Greece',TR:'Turkey',UA:'Ukraine'};
+var CATS = {pep:'Peptides',cln:'Cleaning',clin:'Clinics',beau:'Beauty',rest:'Restoration',wed:'Weddings',bak:'Bakery',bld:'Building',oth:'Other'};
+var CAT_ORDER = Object.keys(CATS);
+
+var BIZ = [], BY = {}, seen = {};
+(function parse(){
+  var cc = '', cat = 'oth';
+  RAW.split('\n').forEach(function(line){
+    var t = line.trim(); if(!t) return;
+    if(t[0] === '@'){ cc = t.slice(1); return; }
+    if(t[0] === '#'){ cat = t.slice(1); return; }
+    var p = t.split('|'), name = p[0], num = p[1], mail = p[2];
+    var d = num.replace(/\D/g, '');
+    if(!d || seen[d]) return;
+    seen[d] = 1;
+    var b = {id:'b'+d, name:name, num:num, d:d, mail:(mail && mail !== '-') ? mail : '', cc:cc, cat:cat};
+    b.hay = (name+' '+num+' '+d+' '+CTRY[cc]+' '+CATS[cat]).toLowerCase();
+    BIZ.push(b); BY[b.id] = b;
+  });
+})();
+
+var S = {picks:{}, reviews:[], logos:{}, db:null, assets:null, uid:null, admin:false, write:null, q:'', cc:'', cat:'', st:'all', panel:null, stars:0};
+
+function $(s, r){ return (r || document).querySelector(s); }
+function h(tag, attrs){
+  var e = document.createElement(tag);
+  if(attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k]; if(v == null || v === false) return;
+    if(k === 'class') e.className = v;
+    else if(k === 'text') e.textContent = v;
+    else if(k.slice(0,2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+  for(var i = 2; i < arguments.length; i++){
+    var c = arguments[i];
+    if(Array.isArray(c)) c.forEach(function(x){ if(x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x)); });
+    else if(c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return e;
+}
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+var dev = lsGet('clps-dev');
+if(!dev){ dev = 'd' + Math.random().toString(36).slice(2, 12); lsSet('clps-dev', dev); }
+function me(){ return S.uid || dev; }
+function who(){ return $('#who').value.trim().slice(0, 40); }
+
+var ICON_CHAT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+function chatLink(b, soft){
+  var a = h('a', {class:'btn ' + (soft ? 'soft' : 'primary'), href:'https://wa.me/' + b.d, target:'_blank', rel:'noopener noreferrer', 'aria-label':'Chat with ' + b.name + ' on WhatsApp'});
+  a.innerHTML = ICON_CHAT; a.append(document.createTextNode('Chat on WhatsApp'));
+  return a;
+}
+function initials(n){
+  var w = n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  if(!w.length) return '?';
+  var a = Array.from(w[0]);
+  var out = a[0] + (w[1] ? Array.from(w[1])[0] : (a[1] || ''));
+  return out.toUpperCase();
+}
+function hue(s){ var x = 7; for(var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0; return x % 360; }
+function logo(b, big){
+  var el = h('div', {class:'logo' + (big ? ' lg' : ''), 'aria-hidden':'true'});
+  el.style.setProperty('--h', hue(b.name));
+  var L = S.logos[b.id];
+  if(L && /^[0-9a-f]{32}$/.test(L)){
+    var img = h('img', {src:'/_blob/' + L, alt:''});
+    img.addEventListener('error', function(){ img.remove(); el.textContent = initials(b.name); });
+    el.append(img);
+  } else el.textContent = initials(b.name);
+  return el;
+}
+function stars(n){ var r = Math.max(0, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r); }
+function fmtDate(ts){ try{ return new Date(ts).toLocaleDateString(undefined, {day:'numeric', month:'short'}); }catch(e){ return ''; } }
+function myReview(id){ for(var i = 0; i < S.reviews.length; i++){ var r = S.reviews[i]; if(r.biz === id && r.uid === me()) return r; } return null; }
+function pickOf(id){ var p = S.picks[id]; return p && p.name ? p : null; }
+
+var tt;
+function toast(m){ var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 4000); }
+function setNote(m){ var n = $('#note'); n.textContent = m || ''; n.hidden = !m; }
+function needName(){
+  var i = $('#who'); i.classList.add('warn'); i.focus();
+  toast('Type your name first. It shows on your picks and reviews.');
+}
+function canShare(){ return !!S.local || (!!S.db && S.write !== false); }
+
+/* ---------- rendering ---------- */
+var raf = 0;
+function schedule(){ if(!raf) raf = requestAnimationFrame(function(){ raf = 0; render(); }); }
+
+function reviewsBy(){
+  var m = {};
+  S.reviews.forEach(function(r){ (m[r.biz] = m[r.biz] || []).push(r); });
+  return m;
+}
+function matches(b){
+  if(S.cc && b.cc !== S.cc) return false;
+  if(S.cat && b.cat !== S.cat) return false;
+  var p = pickOf(b.id);
+  if(S.st === 'open' && p) return false;
+  if(S.st === 'picked' && !p) return false;
+  if(S.st === 'mine' && !(p && p.uid === me())) return false;
+  if(S.q && b.hay.indexOf(S.q) < 0) return false;
+  return true;
+}
+
+function card(b, rv){
+  var p = pickOf(b.id), mine = p && p.uid === me();
+  var list = rv[b.id] || [];
+  var avg = list.length ? list.reduce(function(a, r){ return a + r.rating; }, 0) / list.length : 0;
+  var state = h('div', {class:'state'},
+    p ? h('span', {class:'tag picked', text:'Picked by ' + p.name}) : h('span', {class:'tag open', text:'Available'}),
+    p && p.ts ? h('span', {class:'when', text:fmtDate(p.ts)}) : null,
+    list.length ? h('span', {class:'rate'}, h('span', {class:'stars', text:'★'}), ' ' + avg.toFixed(1) + ' (' + list.length + ')') : null
+  );
+  var acts = h('div', {class:'acts'});
+  if(!p){
+    acts.append(h('button', {type:'button', class:'btn primary', text:'Pick this number', disabled:!canShare(), title:canShare() ? '' : 'Picking is for team members', onclick:function(){ pick(b); }}));
+    acts.append(chatLink(b, true));
+  } else {
+    acts.append(chatLink(b, false));
+    if(mine || S.admin) acts.append(h('button', {type:'button', class:'btn', text:mine ? 'Release' : 'Release (admin)', onclick:function(){ release(b); }}));
+  }
+  acts.append(h('button', {type:'button', class:'btn', text:myReview(b.id) ? 'Edit my review' : (list.length ? 'Reviews (' + list.length + ')' : 'Review'), onclick:function(){ openPanel(b.id); }}));
+  return h('article', {class:'card' + (p ? ' picked' : '')},
+    h('div', {class:'ch'}, logo(b), h('div', {class:'cm'}, h('h3', {text:b.name}), h('p', {class:'sub', text:CATS[b.cat] + ' · ' + CTRY[b.cc]}))),
+    h('div', {class:'num', text:b.num}),
+    state, acts
+  );
+}
+
+function render(){
+  var rv = reviewsBy();
+  var pickedN = 0;
+  BIZ.forEach(function(b){ if(pickOf(b.id)) pickedN++; });
+  var ccN = Object.keys(CTRY).length;
+  var st = $('#stats'); st.replaceChildren(
+    h('span', {}, h('b', {text:BIZ.length}), ' contacts'),
+    h('span', {}, h('b', {text:ccN}), ' countries'),
+    h('span', {}, h('b', {text:pickedN}), ' picked'),
+    h('span', {}, h('b', {text:BIZ.length - pickedN}), ' available'),
+    h('span', {}, h('b', {text:S.reviews.length}), ' reviews')
+  );
+
+  var ar = $('#allrev');
+  if(S.reviews.length){
+    var all = S.reviews.slice().sort(function(x, y){ return y.ts - x.ts; });
+    ar.replaceChildren.apply(ar, all.map(function(r){
+      var b = BY[r.biz];
+      return h('button', {type:'button', class:'rv-mini', onclick:function(){ openPanel(r.biz); }},
+        h('strong', {text:b ? b.name : 'Business'}),
+        h('span', {class:'sub', text:b ? CATS[b.cat] + ' · ' + CTRY[b.cc] : ''}),
+        h('span', {class:'stars', text:stars(r.rating)}),
+        h('p', {text:r.text}),
+        h('span', {class:'by', text:r.name + (r.edited ? ' (edited)' : '') + (r.ts ? ' · ' + fmtDate(r.ts) : '')})
+      );
+    }));
+  } else ar.replaceChildren(h('p', {class:'empty-line', text:'No reviews yet. Open any business in the Directory and write the first one.'}));
+  $('#nav-rev').textContent = 'Reviews' + (S.reviews.length ? ' (' + S.reviews.length + ')' : '');
+
+  document.querySelectorAll('#seg button').forEach(function(btn){ btn.classList.toggle('on', btn.dataset.st === S.st); });
+  document.querySelectorAll('#cats .chip').forEach(function(c){ c.classList.toggle('on', (c.dataset.cat || '') === S.cat); });
+
+  var f = BIZ.filter(matches);
+  var main = $('#list');
+  if(!f.length){
+    main.replaceChildren(h('div', {class:'nores'}, h('p', {text:'No contacts match these filters.'}), h('button', {type:'button', class:'btn', text:'Clear filters', onclick:clearFilters})));
+  } else {
+    var groups = {};
+    f.forEach(function(b){ (groups[b.cc] = groups[b.cc] || []).push(b); });
+    var order = Object.keys(groups).sort(function(a, b){ return groups[b].length - groups[a].length; });
+    main.replaceChildren.apply(main, order.map(function(cc){
+      var items = groups[cc].slice().sort(function(a, b){ return CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat); });
+      var pk = items.filter(function(b){ return pickOf(b.id); }).length;
+      return h('section', {class:'grp'},
+        h('h2', {}, h('span', {class:'cc', text:cc}), CTRY[cc], h('small', {text:items.length + ' contacts · ' + pk + ' picked'})),
+        h('div', {class:'grid'}, items.map(function(b){ return card(b, rv); }))
+      );
+    }));
+  }
+  if(S.panel) renderPanel();
+}
+
+function clearFilters(){ S.q = ''; S.cc = ''; S.cat = ''; S.st = 'all'; $('#q').value = ''; $('#country').value = ''; render(); }
+
+/* ---------- rail ---------- */
+(function buildRail(){
+  var cnt = {}, cat = {};
+  BIZ.forEach(function(b){ cnt[b.cc] = (cnt[b.cc] || 0) + 1; cat[b.cat] = (cat[b.cat] || 0) + 1; });
+  var sel = $('#country');
+  sel.append(h('option', {value:'', text:'All countries (' + BIZ.length + ')'}));
+  Object.keys(CTRY).sort(function(a, b){ return CTRY[a].localeCompare(CTRY[b]); }).forEach(function(cc){
+    sel.append(h('option', {value:cc, text:CTRY[cc] + ' (' + cnt[cc] + ')'}));
+  });
+  sel.addEventListener('change', function(){ S.cc = sel.value; render(); });
+  var chips = $('#cats');
+  var all = h('button', {type:'button', class:'chip on', 'data-cat':'', onclick:function(){ S.cat = ''; render(); }}, 'All types');
+  chips.append(all);
+  CAT_ORDER.forEach(function(k){
+    if(!cat[k]) return;
+    chips.append(h('button', {type:'button', class:'chip', 'data-cat':k, onclick:function(){ S.cat = (S.cat === k ? '' : k); render(); }}, CATS[k], h('span', {text:cat[k]})));
+  });
+  var qi = $('#q'), qt;
+  qi.addEventListener('input', function(){ clearTimeout(qt); qt = setTimeout(function(){ S.q = qi.value.trim().toLowerCase(); render(); }, 120); });
+  document.querySelectorAll('#seg button').forEach(function(btn){ btn.addEventListener('click', function(){ S.st = btn.dataset.st; render(); }); });
+  var wi = $('#who');
+  wi.value = lsGet('clps-name') || '';
+  wi.addEventListener('input', function(){ lsSet('clps-name', wi.value.trim().slice(0, 40)); wi.classList.remove('warn'); if(S.panel) renderPanel(); });
+})();
+
+/* ---------- panel ---------- */
+function openPanel(id){
+  var b = BY[id]; if(!b) return;
+  S.panel = id; S.stars = 0; S.filled = false;
+  var sheet = $('#sheet');
+  var ta = h('textarea', {id:'rv-text', maxlength:'600', placeholder:'How did the chat go? What did they say?'});
+  var starRow = h('div', {class:'pickstars', role:'group', 'aria-label':'Rating'}, [1,2,3,4,5].map(function(n){
+    return h('button', {type:'button', id:'star-' + n, 'aria-label':n + ' star' + (n > 1 ? 's' : ''), text:'★', onclick:function(){ S.stars = n; paintStars(); }});
+  }));
+  sheet.replaceChildren(
+    h('div', {class:'ph'}, h('div', {id:'pn-logo'}), h('div', {class:'pt'}, h('h2', {id:'ovt', text:b.name}), h('p', {class:'sub', text:CATS[b.cat] + ' · ' + CTRY[b.cc]})),
+      h('button', {type:'button', id:'pn-close', class:'x', 'aria-label':'Close', text:'×', onclick:closePanel})),
+    h('div', {class:'num big', text:b.num}),
+    b.mail ? h('div', {class:'mail', text:b.mail}) : null,
+    h('div', {id:'pn-actions', class:'acts'}),
+    h('h3', {text:'Reviews'}),
+    h('div', {id:'pn-reviews', class:'rvs'}),
+    h('form', {id:'pn-form', class:'form', onsubmit:function(e){ e.preventDefault(); postReview(); }},
+      h('strong', {id:'rv-title', text:'Leave a review'}),
+      starRow,
+      ta,
+      h('p', {class:'as', id:'rv-as'}),
+      h('div', {class:'acts'}, h('button', {type:'submit', class:'btn primary', id:'rv-send', text:'Post review'}))
+    )
+  );
+  $('#ov').hidden = false; document.body.classList.add('lock');
+  renderPanel(); paintStars();
+  setTimeout(function(){ var c = $('#pn-close'); if(c) c.focus(); }, 0);
+}
+function closePanel(){ S.panel = null; $('#ov').hidden = true; document.body.classList.remove('lock'); }
+function paintStars(){ for(var n = 1; n <= 5; n++){ var s = $('#star-' + n); if(s) s.classList.toggle('on', n <= S.stars); } }
+function renderPanel(){
+  var b = BY[S.panel]; if(!b) return;
+  var lg = $('#pn-logo'); if(lg) lg.replaceChildren(logo(b, true));
+  var p = pickOf(b.id), mine = p && p.uid === me();
+  var acts = $('#pn-actions'); if(!acts) return;
+  acts.replaceChildren();
+  acts.append(chatLink(b, false));
+  if(!p) acts.append(h('button', {type:'button', class:'btn', text:'Pick this number', disabled:!canShare(), onclick:function(){ pick(b); }}));
+  else {
+    acts.append(h('span', {class:'tag picked', text:'Picked by ' + p.name}));
+    if(mine || S.admin) acts.append(h('button', {type:'button', class:'btn', text:'Release', onclick:function(){ release(b); }}));
+  }
+  if(S.assets && S.admin){
+    var fi = h('input', {type:'file', id:'logo-file', accept:'image/png,image/jpeg,image/webp,image/gif', hidden:true, onchange:function(e){ uploadLogo(b, e.target.files[0]); e.target.value = ''; }});
+    acts.append(h('label', {class:'btn', for:'logo-file', text:S.logos[b.id] ? 'Change logo' : 'Add logo'}), fi);
+    if(S.logos[b.id]) acts.append(h('button', {type:'button', class:'btn', text:'Remove logo', onclick:function(){ removeLogo(b); }}));
+  }
+  var list = S.reviews.filter(function(r){ return r.biz === b.id; }).sort(function(a, c){ return c.ts - a.ts; });
+  var box = $('#pn-reviews');
+  if(!list.length) box.replaceChildren(h('p', {class:'empty-line', text:'No reviews for this business yet.'}));
+  else box.replaceChildren.apply(box, list.map(function(r){
+    return h('div', {class:'rv'},
+      h('span', {class:'stars', text:stars(r.rating), 'aria-label':r.rating + ' out of 5'}),
+      h('p', {text:r.text}),
+      h('div', {class:'by'}, h('span', {text:r.name + (r.edited ? ' (edited)' : '')}), r.ts ? h('span', {text:fmtDate(r.ts)}) : null,
+        (r.uid === me() || S.admin) ? h('button', {type:'button', class:'del', text:'Delete', onclick:function(){ delReview(r); }}) : null)
+    );
+  }));
+  var mr = myReview(b.id);
+  if(mr && !S.filled){ S.filled = true; S.stars = mr.rating; var tx = $('#rv-text'); if(tx) tx.value = mr.text; paintStars(); }
+  var sb = $('#rv-send'); if(sb) sb.textContent = mr ? 'Update review' : 'Post review';
+  var ft = $('#rv-title'); if(ft) ft.textContent = mr ? 'Your review (you can edit it any time)' : 'Leave a review';
+  var as = $('#rv-as');
+  if(as) as.textContent = (!S.db && !S.local) ? 'Reviews are not available here.' : (S.write === false ? 'Reviews are for team members. Ask the page owner to add you.' : (who() ? 'Posting as ' + who() : 'Type your name at the top of the page first.'));
+  var send = $('#rv-send'); if(send) send.disabled = !canShare();
+}
+
+/* ---------- actions ---------- */
+function writeFail(e){
+  if(e && e.code === 'invalid_argument'){
+    S.write = false; syncNote(); render();
+    toast('Only team members can pick or review. Ask the page owner to add you.');
+  } else toast('That did not save. Check your connection and try again.');
+}
+var busy = {};
+async function pick(b){
+  if(!who()){ needName(); return; }
+  if(!canShare()){ toast('Picking is for team members. Ask the page owner to add you.'); return; }
+  if(S.local){
+    var cur0 = pickOf(b.id);
+    if(cur0){ toast('Already picked by ' + cur0.name + '.'); return; }
+    S.picks[b.id] = {name:who(), uid:me(), ts:Date.now()}; saveLocal();
+    toast('Picked. Your name shows on ' + b.name + '. You can review it any time.'); render(); return;
+  }
+  if(busy[b.id]) return; busy[b.id] = 1;
+  try{
+    var ref = S.db.doc('picks/' + b.id), ok = true;
+    try{ var r = await ref.acquire({holder:me(), ttlMs:4000}); ok = r.acquired; }catch(e){ ok = true; }
+    if(!ok){ toast('Someone is picking this number right now. Try again in a moment.'); return; }
+    var snap = await ref.get();
+    var cur = snap.exists ? snap.data() : null;
+    if(cur && cur.name){ toast('Already picked by ' + String(cur.name).slice(0, 40) + '.'); return; }
+    await ref.set({name:who(), uid:me(), ts:Date.now()});
+    toast('Picked. Your name shows on ' + b.name + '. You can review it any time.');
+  }catch(e){ writeFail(e); }
+  finally{ delete busy[b.id]; }
+}
+async function release(b){
+  var p = pickOf(b.id); if(!p || (!S.db && !S.local)) return;
+  if(!(p.uid === me() || S.admin)){ toast('Only the person who picked it can release it.'); return; }
+  if(S.local){ delete S.picks[b.id]; saveLocal(); toast('Released. ' + b.name + ' is available again.'); render(); return; }
+  try{ await S.db.doc('picks/' + b.id).delete(); toast('Released. ' + b.name + ' is available again.'); }
+  catch(e){ writeFail(e); }
+}
+async function postReview(){
+  var b = BY[S.panel]; if(!b) return;
+  if(!who()){ closePanel(); needName(); return; }
+  if(!canShare()){ toast('Reviews are for team members. Ask the page owner to add you.'); return; }
+  var text = $('#rv-text').value.trim();
+  if(!S.stars){ toast('Tap a star rating first.'); return; }
+  if(text.length < 3){ toast('Write a few words about the chat.'); return; }
+  var send = $('#rv-send'); send.disabled = true;
+  if(S.local){
+    var ex = myReview(b.id), lid = 'r_' + b.id + '_' + me().replace(/[^A-Za-z0-9_-]/g, '');
+    S.reviews = S.reviews.filter(function(r){ return r.id !== lid; });
+    S.reviews.push({id:lid, biz:b.id, name:who(), uid:me(), rating:S.stars, text:text.slice(0, 600), ts:Date.now(), edited:!!ex});
+    saveLocal(); S.filled = true; send.disabled = false;
+    toast(ex ? 'Review updated.' : 'Review posted.'); render(); return;
+  }
+  try{
+    var existing = myReview(b.id);
+    var rid = 'r_' + b.id + '_' + me().replace(/[^A-Za-z0-9_-]/g, '');
+    await S.db.doc('reviews/' + rid).set({biz:b.id, name:who(), uid:me(), rating:S.stars, text:text.slice(0, 600), ts:Date.now(), edited:!!existing});
+    S.filled = true;
+    toast(existing ? 'Review updated.' : 'Review posted.');
+  }catch(e){ writeFail(e); }
+  send.disabled = !canShare();
+}
+async function delReview(r){
+  if(S.local){ S.reviews = S.reviews.filter(function(x){ return x.id !== r.id; }); saveLocal(); toast('Review deleted.'); render(); return; }
+  try{ await S.db.doc('reviews/' + r.id).delete(); toast('Review deleted.'); }
+  catch(e){ writeFail(e); }
+}
+async function uploadLogo(b, file){
+  if(!file || !S.assets) return;
+  if(file.size > 3 * 1024 * 1024){ toast('Pick an image under 3 MB.'); return; }
+  try{
+    var res = await S.assets.upload(file);
+    await S.db.doc('logos/' + b.id).set({asset:res.id});
+    toast('Logo saved for ' + b.name + '.');
+  }catch(e){ toast('The logo did not upload. Try a smaller PNG or JPG.'); }
+}
+async function removeLogo(b){
+  try{ await S.db.doc('logos/' + b.id).delete(); toast('Logo removed.'); }catch(e){ writeFail(e); }
+}
+
+$('#ov').addEventListener('click', function(e){ if(e.target.id === 'ov') closePanel(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && S.panel) closePanel(); });
+
+/* ---------- shared data ---------- */
+function syncNote(){ setNote(''); }
+function saveLocal(){ lsSet('clps-picks', JSON.stringify(S.picks)); lsSet('clps-reviews', JSON.stringify(S.reviews)); }
+function loadLocal(){
+  try{ S.picks = JSON.parse(lsGet('clps-picks') || '{}') || {}; }catch(e){ S.picks = {}; }
+  try{ S.reviews = JSON.parse(lsGet('clps-reviews') || '[]') || []; }catch(e){ S.reviews = []; }
+  if(!Array.isArray(S.reviews)) S.reviews = [];
+}
+function enterLocal(){ S.local = true; loadLocal(); syncNote(); render(); }
+
+async function init(){
+  var C = window.claude;
+  if(!C || !C.use){ enterLocal(); return; }
+  var results = await Promise.all([C.use('db'), C.use('user'), C.use('assets')]);
+  var db = results[0], usr = results[1];
+  S.assets = results[2];
+  if(usr){
+    try{ S.uid = await usr.id(); }catch(e){}
+    try{ S.admin = await usr.canEdit(); }catch(e){}
+    try{ var w = await usr.can('data.write'); if(w === false) S.write = false; }catch(e){}
+  }
+  S.db = db;
+  syncNote(); render();
+  if(!db){ enterLocal(); return; }
+
+  var loadTimer = 0;
+  function loaded(snap){ if(!snap.metadata.fromCache){ clearTimeout(loadTimer); syncNote(); } }
+  function fail(e){ clearTimeout(loadTimer);  }
+
+  db.collection('picks').onSnapshot(function(snap){
+    var m = {};
+    snap.docs.forEach(function(d){
+      if(!BY[d.id]) return;
+      var x = d.data() || {};
+      if(typeof x.name === 'string' && x.name) m[d.id] = {name:x.name.slice(0, 40), uid:String(x.uid || ''), ts:Number(x.ts) || 0};
+    });
+    S.picks = m; loaded(snap); schedule();
+  }, fail);
+
+  db.collection('reviews').orderBy('ts', 'desc').limit(500).onSnapshot(function(snap){
+    S.reviews = snap.docs.map(function(d){
+      var x = d.data() || {};
+      return {id:d.id, biz:String(x.biz || ''), name:String(x.name || 'Someone').slice(0, 40), uid:String(x.uid || ''), rating:Math.max(1, Math.min(5, Math.round(Number(x.rating) || 1))), text:String(x.text || '').slice(0, 600), ts:Number(x.ts) || 0, edited:!!x.edited};
+    }).filter(function(r){ return BY[r.biz] && r.text; });
+    schedule();
+  }, fail);
+
+  db.collection('logos').onSnapshot(function(snap){
+    var m = {};
+    snap.docs.forEach(function(d){ var x = d.data() || {}; if(BY[d.id] && typeof x.asset === 'string') m[d.id] = x.asset; });
+    S.logos = m; schedule();
+  }, fail);
+}
+
+var VIEWS = ['directory', 'reviews', 'how'];
+function route(){
+  var v = (location.hash || '').slice(1);
+  if(VIEWS.indexOf(v) < 0) v = 'directory';
+  VIEWS.forEach(function(k){ $('#v-' + k).hidden = (k !== v); });
+  document.querySelectorAll('#nav a').forEach(function(a){ a.classList.toggle('on', a.dataset.v === v); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+render();
+init().catch(function(){ syncNote(); });
+})();
+</script>
+</body></html>
